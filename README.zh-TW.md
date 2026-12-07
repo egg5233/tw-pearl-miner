@@ -25,11 +25,9 @@
 
 | 系統 | NVIDIA 驅動 | 下載 |
 |---|---|---|
-| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.2.2/tw-pearl-miner-windows.zip) |
-| **Linux** (desktop / server) | ≥ 570.26 | [tw-pearl-miner-linux.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.2.2/tw-pearl-miner-3.2.2.tar.gz) |
-| **HiveOS** | ≥ 570.26 | [tw-pearl-miner-3.1.1.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.2.2/tw-pearl-miner-3.2.2.tar.gz) |
-| **MMPOS** | ≥ 570.26 | [tw-pearl-miner-3.1.1_mmpos.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.2.2/tw-pearl-miner-3.2.2.tar.gz) |
-| **B300** (datacenter) | ≥ 580 | [tw-pearl-miner-linux-b300.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.2.2/tw-pearl-miner-linux-b300.tar.gz) |
+| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-windows.zip) |
+| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-3.6.0.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.tar.gz) |
+| **Linux / HiveOS / MMPOS**（舊驅動） | 570.26 – 579 | [tw-pearl-miner-3.6.0.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.c12.tar.gz) |
 
 ## 快速開始
 
@@ -57,8 +55,8 @@ pearl-gpu-miner.exe --pool us.pearl.herominers.com:1200 --wallet YOUR_WALLET.wor
 curl -fsSL https://github.com/egg5233/tw-pearl-miner/raw/main/install.sh | bash
 
 # ……或手動：
-wget https://github.com/egg5233/tw-pearl-miner/releases/download/v3.1.1/tw-pearl-miner-linux.tar.gz
-tar -xzf tw-pearl-miner-linux.tar.gz && cd tw-pearl-miner-linux
+wget https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.tar.gz          # 驅動低於 580 請改用 tw-pearl-miner-3.6.0.c12.tar.gz
+tar -xzf tw-pearl-miner-3.6.0.tar.gz && cd tw-pearl-miner
 nano start.sh          # 設定 WALLET=你的 prl1... 位址、POOL=你的礦池位址
 bash start.sh          # 選用：bash start.sh <worker名稱>
 ```
@@ -93,7 +91,7 @@ pearl-gpu-miner --pool <礦池位址> --wallet <prl1...位址> [--worker <名稱
 **系統需求**
 - **NVIDIA 顯示卡，Ampere 或更新**（RTX 30 / 40 / 50、A100、H100）。RTX 20 系（Turing，含 Tensor Core）自 v2.0.3 起支援；GTX 16xx（無 Tensor Core）及更早顯示卡不支援。
 - **顯示記憶體 ≥ 8 GB**。8 GB / 10 GB 顯示卡（如 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G）自 v2.0.1 起**自動啟用低顯示記憶體模式**，速度不打折；≥ 12 GB 顯示卡行為完全不變。顯示記憶體確實不足時會顯示清晰的中英文提示並跳過該卡。
-- **NVIDIA 驅動程式 ≥ 570.26（Linux，CUDA 12 版本）/ ≥ 580.88（Windows，CUDA 13 版本）**。不需要安裝其他東西 —— CUDA 執行階段已打包在內。
+- **NVIDIA 驅動程式 ≥ 580（Linux，`tw-pearl-miner-3.6.0.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驅動 570.26–579 請用 `tw-pearl-miner-3.6.0.c12.tar.gz`**。不需要安裝其他東西 —— CUDA 執行階段已打包在內。
 - 礦池連線方式（TLS / 明文）取決於你的 `--pool` 協定前綴（見上面指令列說明）。
 
 > **驅動程式太舊？** 如果挖礦程式一啟動就退出並回報 `cudaGetDeviceCount returned 0` 或 `pk_init failed`，表示驅動低於最低需求 —— 請**更新驅動程式**（這是驅動版本問題，不是顯示卡問題）。用 `nvidia-smi` 查看。
