@@ -27,7 +27,7 @@ the pool.
             "miner_alt": "tw-pearl-miner",
             "miner_config": {
                 "algo": "pearlhash",
-                "install_url": "https://github.com/egg5233/tw-pearl-miner/releases/download/v2.3.2/tw-pearl-miner-2.3.2.tar.gz",
+                "install_url": "https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.tar.gz",
                 "miner": "tw-pearl-miner",
                 "pass": "x",
                 "template": "%WAL%.%WORKER_NAME%",
@@ -45,7 +45,7 @@ the pool.
   payout address and `%WORKER_NAME%` to the rig name.
 - **`url`** is the pool — the example uses herominers HK (`hk.pearl.herominers.com:1200`). Change it to
   your own pool; for TLS or another transport add a scheme as described in *Pool URL* below.
-- **`install_url`** pins **v2.3.2** — bump it to the latest release tag when a newer version ships.
+- **`install_url`** pins **v3.6.0** — bump it to the latest release tag when a newer version ships.
 
 Prefer to set it up by hand? Follow the steps below.
 
@@ -56,9 +56,9 @@ Prefer to set it up by hand? Follow the steps below.
    - **Miner name:** `tw-pearl-miner`
    - **Installation URL:**
      ```
-     https://github.com/egg5233/tw-pearl-miner/releases/download/v2.3.2/tw-pearl-miner-2.3.2.tar.gz
+     https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.tar.gz
      ```
-     (or `https://github.com/egg5233/tw-pearl-miner/releases/latest/download/tw-pearl-miner-2.3.2.tar.gz`)
+     (or `https://github.com/egg5233/tw-pearl-miner/releases/latest/download/tw-pearl-miner-3.6.0.tar.gz`)
    - **Hash algorithm:** `pearl` (free text — informational only)
 3. Fill the flight-sheet fields:
    | Field | Value |
@@ -114,9 +114,8 @@ Whatever you put in **Extra config arguments** is appended to the miner command 
 ```
 tw-pearl-miner/
   pearl-gpu-miner       miner binary (fat: sm_80/86/89/90/120a + PTX)
-  libpearlkernel.so     CUDA kernel
   libcudart.so.13       CUDA runtime
-  h-manifest.conf       miner metadata (CUSTOM_VERSION=2.0.0)
+  h-manifest.conf       miner metadata (CUSTOM_VERSION=3.6.0)
   h-config.sh           flight sheet -> miner argv
   h-run.sh              launches the miner
   h-stats.sh            reports hashrate/shares to HiveOS
@@ -129,9 +128,9 @@ tw-pearl-miner/
   (worker → ⋮ → *Upgrade* / NVIDIA driver) or run `nvidia-driver-update` in the Hive Shell. If the log
   shows `cudaGetDeviceCount returned 0` / `pk_init failed`, the driver is **too old** — `nvidia-smi`
   must report "CUDA Version: 13.0" or higher.
-- **Stuck on a 570–580 driver (no CUDA 13)?** Use the **CUDA-12.8** package instead — same speed, runs
-  on driver ≥ 570.26 (bundles `libcudart.so.12`):
+- **Stuck on a 570–580 driver (no CUDA 13)?** Use the **CUDA-12.8** package instead — it runs on driver
+  ≥ 570.26 (bundles `libcudart.so.12`) and does not have the RTX 50 series' new kernel of 3.6.0:
   ```
-  https://github.com/egg5233/tw-pearl-miner/releases/download/v2.3.2/tw-pearl-miner-2.3.2.c12.tar.gz
+  https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.c12.tar.gz
   ```
 - **Hashrate units:** the miner reports TH/s; HiveOS scales it (`total khs` = `TH/s × 1e9`).

@@ -26,7 +26,7 @@ NVIDIA 显卡（RTX 30/40/50、A100、H100）。
             "miner_alt": "tw-pearl-miner",
             "miner_config": {
                 "algo": "pearlhash",
-                "install_url": "https://github.com/egg5233/tw-pearl-miner/releases/download/v2.3.2/tw-pearl-miner-2.3.2.tar.gz",
+                "install_url": "https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.tar.gz",
                 "miner": "tw-pearl-miner",
                 "pass": "x",
                 "template": "%WAL%.%WORKER_NAME%",
@@ -44,7 +44,7 @@ NVIDIA 显卡（RTX 30/40/50、A100、H100）。
   `%WORKER_NAME%` 展开为矿机名。
 - **`url`** 是矿池 —— 示例用的是 herominers 香港（`hk.pearl.herominers.com:1200`）。请改成你自己的矿池；
   若要用 TLS 或其它传输方式，按下方 *Pool URL* 说明加上 scheme。
-- **`install_url`** 锁定在 **v2.3.2** —— 有新版本时改成最新的 release 标签。
+- **`install_url`** 锁定在 **v3.6.0** —— 有新版本时改成最新的 release 标签。
 
 想手动配置？按下面的步骤操作即可。
 
@@ -55,9 +55,9 @@ NVIDIA 显卡（RTX 30/40/50、A100、H100）。
    - **矿工名称（Miner name）：** `tw-pearl-miner`
    - **安装 URL（Installation URL）：**
      ```
-     https://github.com/egg5233/tw-pearl-miner/releases/download/v2.3.2/tw-pearl-miner-2.3.2.tar.gz
+     https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.tar.gz
      ```
-     （也可用 `https://github.com/egg5233/tw-pearl-miner/releases/latest/download/tw-pearl-miner-2.3.2.tar.gz`）
+     （也可用 `https://github.com/egg5233/tw-pearl-miner/releases/latest/download/tw-pearl-miner-3.6.0.tar.gz`）
    - **哈希算法（Hash algorithm）：** `pearl`（自由文本 —— 仅供参考）
 3. 填写飞行表字段：
    | 字段 | 值 |
@@ -108,9 +108,8 @@ Pool URL 会**原样**传给矿工，URL 的协议前缀决定如何连接：
 ```
 tw-pearl-miner/
   pearl-gpu-miner       矿工二进制（fat：sm_80/86/89/90/120a + PTX）
-  libpearlkernel.so     CUDA 内核
   libcudart.so.13       CUDA 运行库
-  h-manifest.conf       矿工元数据（CUSTOM_VERSION=2.0.0）
+  h-manifest.conf       矿工元数据（CUSTOM_VERSION=3.6.0）
   h-config.sh           从飞行表生成运行参数
   h-run.sh              启动矿工
   h-stats.sh            向 HiveOS 上报算力/份额
@@ -122,9 +121,9 @@ tw-pearl-miner/
   *Upgrade* / NVIDIA driver）或在 Hive Shell 里运行 `nvidia-driver-update`。如果日志出现
   `cudaGetDeviceCount returned 0` / `pk_init failed`，说明驱动**太旧** —— `nvidia-smi` 必须显示
   “CUDA Version: 13.0” 或更高。
-- **卡在 570–580 驱动（上不了 CUDA 13）？** 改用 **CUDA-12.8** 版安装包 —— 速度相同，可在驱动
-  ≥ 570.26 上运行（内置 `libcudart.so.12`）：
+- **卡在 570–580 驱动（上不了 CUDA 13）？** 改用 **CUDA-12.8** 版安装包 —— 可在驱动
+  ≥ 570.26 上运行（内置 `libcudart.so.12`），但不含 3.6.0 的 RTX 50 系列新核心：
   ```
-  https://github.com/egg5233/tw-pearl-miner/releases/download/v2.3.2/tw-pearl-miner-2.3.2.c12.tar.gz
+  https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.c12.tar.gz
   ```
 - **算力单位：** 矿工的指标是 TH/s；HiveOS 按比例显示（`total khs` 字段 = `TH/s × 1e9`）。
