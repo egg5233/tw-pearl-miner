@@ -32,7 +32,7 @@
 
 | 系統 | NVIDIA 驅動 | 下載 |
 |---|---|---|
-| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-windows.zip) |
+| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.0/tw-pearl-miner-windows.zip) |
 | **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-3.7.0.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.0/tw-pearl-miner-3.7.0.tar.gz) |
 | **Linux / HiveOS / MMPOS**（舊驅動） | 570.26 – 579 | [tw-pearl-miner-3.7.0.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.0/tw-pearl-miner-3.7.0.c12.tar.gz) |
 
