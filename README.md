@@ -4,7 +4,7 @@
 
 **Dev fee: 1.5%** (also shown at miner startup).
 
-## Expected hashrate (*pool-effective *default oc/pl *tested on random vast gpu) RANK 128
+## Expected hashrate (*miner-displayed *default oc/pl *tested on random vast gpu) RANK 128
 
 | 50 | TH/s | 40 | TH/s | 30 | TH/s | DC | TH/s |
 |---|---|---|---|---|---|---|---|
@@ -17,6 +17,13 @@
 |  | | 4070 | 114.5@200w | 3060 | TBD |  |  |
 |  | | 4060Ti | 79.6@165w |  |  |  |  |
 |  |  | 4060 | 56.4@115w |  |  |  |  |
+
+**How these numbers were measured** (50-series and DC columns, miner v3.6.0)
+- **The figure:** the miner's own displayed hashrate, averaged over a 5–15 min run after warm-up. It is not a pool-side figure (pool credit varies with luck and difficulty), and the 1.5% dev fee is not subtracted.
+- **Conditions:** rented cloud GPUs (mostly vast.ai), no clock or power settings changed, each card at its default power limit (the `@…w` value is that limit, not the measured draw), Linux drivers 580–620.
+- **Which card:** where several cards of a model were tested, the cell shows the lowest; the 5090 cell shows the highest of its four cards.
+- **Cards tested per model** (range, TH/s): 5090 4 (409.5–449.6) · 5080 1 · 5070Ti 1 · 5070 2 (131.0–132.4) · 5060Ti 16GB 1 · 5060 2 (81.9–84.4) · A100 1 (PCIe, 250 W) · H100 1 (SXM, 700 W).
+- B200: an earlier figure, not re-measured for v3.6.0. 40-series: earlier figures, updated with v3.7.0. TBD = not measured yet.
 
 
 ## Download
