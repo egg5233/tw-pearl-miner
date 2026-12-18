@@ -8,22 +8,22 @@
 
 | 50 | TH/s | 40 | TH/s | 30 | TH/s | DC | TH/s |
 |---|---|---|---|---|---|---|---|
-| 5090 | 449.6@575w | 4090 | 299.3@450w | 3090 | TBD | A100 | 160.8@250w |
-| 5080 | 235.1@360w | 4080S | 189.6@320w | 3080Ti | TBD | H100 | 668.1@700w |
-| 5070Ti | 195.7@300w | 4080 | 185.0@319w | 3080 | TBD| B200 | 900@1000w |
-| 5070 | 131.0@250w | 4070TS | 158.2@285w | 3070Ti | TBD | PRO6000 | TBD |
-| 5060Ti | 99.6@180w | 4070Ti | 151.1@285w | 3070 | TBD |  |  |
-| 5060 | 81.9@145w | 4070S | 129.4@220w | 3060Ti | TBD |  |  |
-|  | | 4070 | 114.5@200w | 3060 | TBD |  |  |
+| 5090 | 449.6@575w | 4090 | 356.9@450w | 3090 | TBD | A100 | 160.8@250w |
+| 5080 | 235.1@360w | 4080S | 230.1@320w | 3080Ti | TBD | H100 | 668.1@700w |
+| 5070Ti | 195.7@300w | 4080 | 215.6@320w | 3080 | TBD| B200 | 900@1000w |
+| 5070 | 131.0@250w | 4070TS | 191.5@285w | 3070Ti | TBD | PRO6000 | TBD |
+| 5060Ti | 99.6@180w | 4070Ti | 178.5@285w | 3070 | TBD |  |  |
+| 5060 | 81.9@145w | 4070S | 161.4@220w | 3060Ti | TBD |  |  |
+|  | | 4070 | 132.1@200w | 3060 | TBD |  |  |
 |  | | 4060Ti | 79.6@165w |  |  |  |  |
 |  |  | 4060 | 56.4@115w |  |  |  |  |
 
-**How these numbers were measured** (50-series and DC columns, miner v3.6.0)
+**How these numbers were measured** (miner v3.7.0 for the 40-series column, v3.6.0 for the 50-series and DC columns)
 - **The figure:** the miner's own displayed hashrate, averaged over a 5–15 min run after warm-up. It is not a pool-side figure (pool credit varies with luck and difficulty), and the 1.5% dev fee is not subtracted.
 - **Conditions:** rented cloud GPUs (mostly vast.ai), no clock or power settings changed, each card at its default power limit (the `@…w` value is that limit, not the measured draw), Linux drivers 580–620.
 - **Which card:** where several cards of a model were tested, the cell shows the lowest; the 5090 cell shows the highest of its four cards.
-- **Cards tested per model** (range, TH/s): 5090 4 (409.5–449.6) · 5080 1 · 5070Ti 1 · 5070 2 (131.0–132.4) · 5060Ti 16GB 1 · 5060 2 (81.9–84.4) · A100 1 (PCIe, 250 W) · H100 1 (SXM, 700 W).
-- B200: an earlier figure, not re-measured for v3.6.0. 40-series: earlier figures, updated with v3.7.0. TBD = not measured yet.
+- **Cards tested per model** (range, TH/s): 5090 4 (409.5–449.6) · 5080 1 · 5070Ti 1 · 5070 2 (131.0–132.4) · 5060Ti 16GB 1 · 5060 2 (81.9–84.4) · A100 1 (PCIe, 250 W) · H100 1 (SXM, 700 W) · 4090 2 (356.9–359.9) · 4080S 2 (230.1–232.2) · 4080 2 (215.6–222.8) · 4070TS 2 (191.5–195.3) · 4070Ti 1 · 4070S 1 · 4070 1 (GDDR6X board).
+- B200, 4060Ti and 4060: earlier figures, not re-measured. TBD = not measured yet.
 
 
 ## Download
@@ -82,7 +82,7 @@ The miner auto-picks the best matrix shape for your card, prints a periodic hash
 **Requirements**
 - **NVIDIA GPU, Ampere or newer** (RTX 30 / 40 / 50, A100, H100). RTX 20-series (Turing, tensor-core) supported since v2.0.3; GTX 16xx (no tensor cores) and pre-Turing not supported.
 - **≥ 8 GB VRAM.** 8 GB / 10 GB cards (e.g. 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G) **automatically use the low-VRAM mode** since v2.0.1 — no speed penalty; ≥ 12 GB cards are completely unchanged. If VRAM is genuinely insufficient, the miner shows a clear bilingual message and skips the card.
-- **NVIDIA driver ≥ 580 (Linux, `tw-pearl-miner-3.6.0.tar.gz`) / ≥ 580.88 (Windows, `tw-pearl-miner-windows.zip`); drivers 570.26–579 on Linux use `tw-pearl-miner-3.6.0.c12.tar.gz`.** Nothing else to install — the CUDA runtime ships in the bundle.
+- **NVIDIA driver ≥ 580 (Linux, `tw-pearl-miner-3.7.0.tar.gz`) / ≥ 580.88 (Windows, `tw-pearl-miner-windows.zip`); drivers 570.26–579 on Linux use `tw-pearl-miner-3.7.0.c12.tar.gz`.** Nothing else to install — the CUDA runtime ships in the bundle.
 - The pool connection transport (TLS / plaintext) follows your `--pool` scheme prefix (see the command line above).
 
 > **Driver too old?** If the miner exits immediately with `cudaGetDeviceCount returned 0` or `pk_init failed`, your driver is below the minimum — **update the driver** (a driver-version issue, not a GPU problem). Check with `nvidia-smi`.

@@ -9,22 +9,22 @@
 
 | 50 | TH/s | 40 | TH/s | 30 | TH/s | DC | TH/s |
 |---|---|---|---|---|---|---|---|
-| 5090 | 449.6@575w | 4090 | 299.3@450w | 3090 | TBD | A100 | 160.8@250w |
-| 5080 | 235.1@360w | 4080S | 189.6@320w | 3080Ti | TBD | H100 | 668.1@700w |
-| 5070Ti | 195.7@300w | 4080 | 185.0@319w | 3080 | TBD| B200 | 900@1000w |
-| 5070 | 131.0@250w | 4070TS | 158.2@285w | 3070Ti | TBD | PRO6000 | TBD |
-| 5060Ti | 99.6@180w | 4070Ti | 151.1@285w | 3070 | TBD |  |  |
-| 5060 | 81.9@145w | 4070S | 129.4@220w | 3060Ti | TBD |  |  |
-|  | | 4070 | 114.5@200w | 3060 | TBD |  |  |
+| 5090 | 449.6@575w | 4090 | 356.9@450w | 3090 | TBD | A100 | 160.8@250w |
+| 5080 | 235.1@360w | 4080S | 230.1@320w | 3080Ti | TBD | H100 | 668.1@700w |
+| 5070Ti | 195.7@300w | 4080 | 215.6@320w | 3080 | TBD| B200 | 900@1000w |
+| 5070 | 131.0@250w | 4070TS | 191.5@285w | 3070Ti | TBD | PRO6000 | TBD |
+| 5060Ti | 99.6@180w | 4070Ti | 178.5@285w | 3070 | TBD |  |  |
+| 5060 | 81.9@145w | 4070S | 161.4@220w | 3060Ti | TBD |  |  |
+|  | | 4070 | 132.1@200w | 3060 | TBD |  |  |
 |  | | 4060Ti | 79.6@165w |  |  |  |  |
 |  |  | 4060 | 56.4@115w |  |  |  |  |
 
-**这些数字是怎么测的**（50 系与 DC 列，挖矿程序 v3.6.0）
+**这些数字是怎么测的**（40 系列为挖矿程序 v3.7.0，50 系与 DC 列为 v3.6.0）
 - **数值：** 挖矿程序自己显示的算力，取预热后 5–15 分钟运行的平均值。不是矿池端的数字（矿池入账随运气与难度波动），也未扣除 1.5% 开发者费用。
 - **条件：** 租用的云 GPU（多数为 vast.ai），未更改频率或功耗设置，每张卡使用其默认功耗墙（`@…w` 是该功耗墙，不是实测功耗），Linux 驱动 580–620。
 - **取哪张卡：** 同型号测了多张时，表中取最低者；5090 取四张中的最高者。
-- **每个型号测试的张数**（范围，TH/s）：5090 4 张（409.5–449.6）· 5080 1 · 5070Ti 1 · 5070 2（131.0–132.4）· 5060Ti 16GB 1 · 5060 2（81.9–84.4）· A100 1（PCIe，250 W）· H100 1（SXM，700 W）。
-- B200：较早的数字，未针对 v3.6.0 重测。40 系：较早的数字，v3.7.0 时更新。TBD = 尚未测试。
+- **每个型号测试的张数**（范围，TH/s）：5090 4 张（409.5–449.6）· 5080 1 · 5070Ti 1 · 5070 2（131.0–132.4）· 5060Ti 16GB 1 · 5060 2（81.9–84.4）· A100 1（PCIe，250 W）· H100 1（SXM，700 W）· 4090 2（356.9–359.9）· 4080S 2（230.1–232.2）· 4080 2（215.6–222.8）· 4070TS 2（191.5–195.3）· 4070Ti 1 · 4070S 1 · 4070 1（GDDR6X 版）。
+- B200、4060Ti、4060：较早的数字，未重测。TBD = 尚未测试。
 
 未列出的型号同样支持（Ampere 及更新，显存 ≥ 8 GB），
 **RTX 20 系（Turing）** 自 **v2.0.3** 起支持 —— 例如 RTX 2080 Ti ~59 TH/s。（GTX 16 系无 Tensor Core，不支持。）
@@ -32,8 +32,8 @@
 | 系统 | NVIDIA 驱动 | 下载 |
 |---|---|---|
 | **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-windows.zip) |
-| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-3.6.0.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.tar.gz) |
-| **Linux / HiveOS / MMPOS**（旧驱动） | 570.26 – 579 | [tw-pearl-miner-3.6.0.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.c12.tar.gz) |
+| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-3.7.0.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.0/tw-pearl-miner-3.7.0.tar.gz) |
+| **Linux / HiveOS / MMPOS**（旧驱动） | 570.26 – 579 | [tw-pearl-miner-3.7.0.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.0/tw-pearl-miner-3.7.0.c12.tar.gz) |
 
 ## 快速开始
 
@@ -59,8 +59,8 @@ pearl-gpu-miner.exe --pool us.pearl.herominers.com:1200 --wallet YOUR_WALLET.wor
 curl -fsSL https://github.com/egg5233/tw-pearl-miner/raw/main/install.sh | bash
 
 # ……或手动：
-wget https://github.com/egg5233/tw-pearl-miner/releases/download/v3.6.0/tw-pearl-miner-3.6.0.tar.gz          # 驱动低于 580 请改用 tw-pearl-miner-3.6.0.c12.tar.gz
-tar -xzf tw-pearl-miner-3.6.0.tar.gz && cd tw-pearl-miner
+wget https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.0/tw-pearl-miner-3.7.0.tar.gz          # 驱动低于 580 请改用 tw-pearl-miner-3.7.0.c12.tar.gz
+tar -xzf tw-pearl-miner-3.7.0.tar.gz && cd tw-pearl-miner
 nano start.sh          # 设置 WALLET=你的 prl1... 地址、POOL=你的矿池地址
 bash start.sh          # 可选：bash start.sh <worker名称>
 ```
@@ -95,7 +95,7 @@ pearl-gpu-miner --pool <矿池地址> --wallet <prl1...地址> [--worker <名称
 **系统要求**
 - **NVIDIA 显卡，Ampere 或更新**（RTX 30 / 40 / 50、A100、H100）。RTX 20 系（Turing，含 Tensor Core）自 v2.0.3 起支持；GTX 16xx（无 Tensor Core）及更早显卡不支持。
 - **显存 ≥ 8 GB**。8 GB / 10 GB 显卡（如 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G）自 v2.0.1 起**自动启用低显存模式**，速度不打折；≥ 12 GB 显卡行为完全不变。显存确实不足时会显示清晰的中英文提示并跳过该卡。
-- **NVIDIA 驱动 ≥ 580（Linux，`tw-pearl-miner-3.6.0.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驱动 570.26–579 请用 `tw-pearl-miner-3.6.0.c12.tar.gz`**。无需安装其他东西 —— CUDA 运行时已打包在内。
+- **NVIDIA 驱动 ≥ 580（Linux，`tw-pearl-miner-3.7.0.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驱动 570.26–579 请用 `tw-pearl-miner-3.7.0.c12.tar.gz`**。无需安装其他东西 —— CUDA 运行时已打包在内。
 - 矿池连接方式（TLS / 明文）取决于你的 `--pool` 协议前缀（见上面命令行说明）。
 
 > **驱动太旧？** 如果矿工一启动就退出并报 `cudaGetDeviceCount returned 0` 或 `pk_init failed`，说明驱动低于最低要求 —— 请**更新驱动**（这是驱动版本问题，不是显卡问题）。用 `nvidia-smi` 查看。
