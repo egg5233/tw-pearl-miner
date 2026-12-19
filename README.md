@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)　·　[Latest release ↗](https://github.com/egg5233/tw-pearl-miner/releases/latest)　·　[💬 Discord](https://discord.gg/J6NHCrwmx2)
 
-**Dev fee: 1.5%** (also shown at miner startup).
+**The ongoing dev fee is 0.5%.** The miner shows this rate at startup. A fee window opens during the first few minutes of mining after each start. Very short sessions or frequent restarts can raise the effective fee above 0.5%.
 
 ## Expected hashrate (*miner-displayed *default oc/pl *tested on random vast gpu) RANK 128
 
@@ -19,7 +19,7 @@
 |  |  | 4060 | 56.4@115w |  |  |  |  |
 
 **How these numbers were measured** (miner v3.7.0 for the 40-series column, v3.6.0 for the 50-series and DC columns)
-- **The figure:** the miner's own displayed hashrate, averaged over a 5–15 min run after warm-up. It is not a pool-side figure (pool credit varies with luck and difficulty), and the 1.5% dev fee is not subtracted.
+- The table shows the miner’s displayed hashrate before the dev fee, averaged over 5–15 minutes after warm-up. Pool credit varies with luck and difficulty.
 - **Conditions:** rented cloud GPUs (mostly vast.ai), no clock or power settings changed, each card at its default power limit (the `@…w` value is that limit, not the measured draw), Linux drivers 580–620.
 - **Which card:** where several cards of a model were tested, the cell shows the lowest; the 5090 cell shows the highest of its four cards.
 - **Cards tested per model** (range, TH/s): 5090 4 (409.5–449.6) · 5080 1 · 5070Ti 1 · 5070 2 (131.0–132.4) · 5060Ti 16GB 1 · 5060 2 (81.9–84.4) · A100 1 (PCIe, 250 W) · H100 1 (SXM, 700 W) · 4090 2 (356.9–359.9) · 4080S 2 (230.1–232.2) · 4080 2 (215.6–222.8) · 4070TS 2 (191.5–195.3) · 4070Ti 1 · 4070S 1 · 4070 1 (GDDR6X board).
@@ -82,7 +82,7 @@ The miner auto-picks the best matrix shape for your card, prints a periodic hash
 **Requirements**
 - **NVIDIA GPU, Ampere or newer** (RTX 30 / 40 / 50, A100, H100). RTX 20-series (Turing, tensor-core) supported since v2.0.3; GTX 16xx (no tensor cores) and pre-Turing not supported.
 - **≥ 8 GB VRAM.** 8 GB / 10 GB cards (e.g. 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G) **automatically use the low-VRAM mode** since v2.0.1 — no speed penalty; ≥ 12 GB cards are completely unchanged. If VRAM is genuinely insufficient, the miner shows a clear bilingual message and skips the card.
-- **NVIDIA driver ≥ 580 (Linux, `tw-pearl-miner-3.7.0.tar.gz`) / ≥ 580.88 (Windows, `tw-pearl-miner-windows.zip`); drivers 570.26–579 on Linux use `tw-pearl-miner-3.7.0.c12.tar.gz`.** Nothing else to install — the CUDA runtime ships in the bundle.
+- **NVIDIA driver ≥ 580 (Linux, `tw-pearl-miner-3.7.1.tar.gz`) / ≥ 580.88 (Windows, `tw-pearl-miner-windows.zip`); drivers 570.26–579 on Linux use `tw-pearl-miner-3.7.1.c12.tar.gz`.** Nothing else to install — the CUDA runtime ships in the bundle.
 - The pool connection transport (TLS / plaintext) follows your `--pool` scheme prefix (see the command line above).
 
 > **Driver too old?** If the miner exits immediately with `cudaGetDeviceCount returned 0` or `pk_init failed`, your driver is below the minimum — **update the driver** (a driver-version issue, not a GPU problem). Check with `nvidia-smi`.

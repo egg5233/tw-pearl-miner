@@ -2,7 +2,7 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md) | **繁體中文**　·　[最新版本 ↗](https://github.com/egg5233/tw-pearl-miner/releases/latest)　·　[💬 Discord 社群](https://discord.gg/J6NHCrwmx2)
 
-**開發者費用：1.5%**（挖礦程式啟動時亦會顯示）。
+**長期持續挖礦的開發者費用為 0.5%。** 挖礦程式啟動時會顯示此費率。每次啟動後的前幾分鐘內會有一次收費時段。若只挖很短的時間或經常重啟，實際費率可能高於 0.5%。
 
 ## 預期算力 (挖礦程式顯示值) rank 128
 
@@ -21,7 +21,7 @@
 |  |  | 4060 | 56.4@115w |  |  |  |  |
 
 **這些數字是怎麼測的**（40 系欄為挖礦程式 v3.7.0，50 系與 DC 欄為 v3.6.0）
-- **數值：** 挖礦程式自己顯示的算力，取暖機後 5–15 分鐘運行的平均值。不是礦池端的數字（礦池入帳隨運氣與難度波動），也未扣除 1.5% 開發者費用。
+- 表中數值是挖礦程式顯示的算力，取暖機後 5–15 分鐘的平均值，未扣除開發者費用。礦池實際入帳會隨運氣與難度波動。
 - **條件：** 租用的雲端 GPU（多數為 vast.ai），未更改頻率或功耗設定，每張卡使用其預設功耗牆（`@…w` 是該功耗牆，不是實測功耗），Linux 驅動 580–620。
 - **取哪張卡：** 同型號測了多張時，表中取最低者；5090 取四張中的最高者。
 - **每個型號測試的張數**（範圍，TH/s）：5090 4 張（409.5–449.6）· 5080 1 · 5070Ti 1 · 5070 2（131.0–132.4）· 5060Ti 16GB 1 · 5060 2（81.9–84.4）· A100 1（PCIe，250 W）· H100 1（SXM，700 W）· 4090 2（356.9–359.9）· 4080S 2（230.1–232.2）· 4080 2（215.6–222.8）· 4070TS 2（191.5–195.3）· 4070Ti 1 · 4070S 1 · 4070 1（GDDR6X 版）。
@@ -32,9 +32,9 @@
 
 | 系統 | NVIDIA 驅動 | 下載 |
 |---|---|---|
-| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.0/tw-pearl-miner-windows.zip) |
-| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-3.7.0.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.0/tw-pearl-miner-3.7.0.tar.gz) |
-| **Linux / HiveOS / MMPOS**（舊驅動） | 570.26 – 579 | [tw-pearl-miner-3.7.0.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.0/tw-pearl-miner-3.7.0.c12.tar.gz) |
+| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.1/tw-pearl-miner-windows.zip) |
+| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-3.7.1.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.1/tw-pearl-miner-3.7.1.tar.gz) |
+| **Linux / HiveOS / MMPOS**（舊驅動） | 570.26 – 579 | [tw-pearl-miner-3.7.1.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.1/tw-pearl-miner-3.7.1.c12.tar.gz) |
 
 ## 快速開始
 
@@ -62,8 +62,8 @@ pearl-gpu-miner.exe --pool us.pearl.herominers.com:1200 --wallet YOUR_WALLET.wor
 curl -fsSL https://github.com/egg5233/tw-pearl-miner/raw/main/install.sh | bash
 
 # ……或手動：
-wget https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.0/tw-pearl-miner-3.7.0.tar.gz          # 驅動低於 580 請改用 tw-pearl-miner-3.7.0.c12.tar.gz
-tar -xzf tw-pearl-miner-3.7.0.tar.gz && cd tw-pearl-miner
+wget https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.1/tw-pearl-miner-3.7.1.tar.gz          # 驅動低於 580 請改用 tw-pearl-miner-3.7.1.c12.tar.gz
+tar -xzf tw-pearl-miner-3.7.1.tar.gz && cd tw-pearl-miner
 nano start.sh          # 設定 WALLET=你的 prl1... 位址、POOL=你的礦池位址
 bash start.sh          # 選用：bash start.sh <worker名稱>
 ```
@@ -98,7 +98,7 @@ pearl-gpu-miner --pool <礦池位址> --wallet <prl1...位址> [--worker <名稱
 **系統需求**
 - **NVIDIA 顯示卡，Ampere 或更新**（RTX 30 / 40 / 50、A100、H100）。RTX 20 系（Turing，含 Tensor Core）自 v2.0.3 起支援；GTX 16xx（無 Tensor Core）及更早顯示卡不支援。
 - **顯示記憶體 ≥ 8 GB**。8 GB / 10 GB 顯示卡（如 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G）自 v2.0.1 起**自動啟用低顯示記憶體模式**，速度不打折；≥ 12 GB 顯示卡行為完全不變。顯示記憶體確實不足時會顯示清晰的中英文提示並跳過該卡。
-- **NVIDIA 驅動程式 ≥ 580（Linux，`tw-pearl-miner-3.7.0.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驅動 570.26–579 請用 `tw-pearl-miner-3.7.0.c12.tar.gz`**。不需要安裝其他東西 —— CUDA 執行階段已打包在內。
+- **NVIDIA 驅動程式 ≥ 580（Linux，`tw-pearl-miner-3.7.1.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驅動 570.26–579 請用 `tw-pearl-miner-3.7.1.c12.tar.gz`**。不需要安裝其他東西 —— CUDA 執行階段已打包在內。
 - 礦池連線方式（TLS / 明文）取決於你的 `--pool` 協定前綴（見上面指令列說明）。
 
 > **驅動程式太舊？** 如果挖礦程式一啟動就退出並回報 `cudaGetDeviceCount returned 0` 或 `pk_init failed`，表示驅動低於最低需求 —— 請**更新驅動程式**（這是驅動版本問題，不是顯示卡問題）。用 `nvidia-smi` 查看。
