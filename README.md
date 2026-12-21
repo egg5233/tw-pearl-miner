@@ -82,7 +82,7 @@ The miner auto-picks the best matrix shape for your card, prints a periodic hash
 **Requirements**
 - **NVIDIA GPU, Ampere or newer** (RTX 30 / 40 / 50, A100, H100). RTX 20-series (Turing, tensor-core) supported since v2.0.3; GTX 16xx (no tensor cores) and pre-Turing not supported.
 - **≥ 8 GB VRAM.** 8 GB / 10 GB cards (e.g. 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G) **automatically use the low-VRAM mode** since v2.0.1 — no speed penalty; ≥ 12 GB cards are completely unchanged. If VRAM is genuinely insufficient, the miner shows a clear bilingual message and skips the card.
-- **NVIDIA driver ≥ 580 (Linux, `tw-pearl-miner-3.7.2.tar.gz`) / ≥ 580.88 (Windows, `tw-pearl-miner-windows.zip`); drivers 570.26–579 on Linux use `tw-pearl-miner-3.7.2.c12.tar.gz`.** Nothing else to install — the CUDA runtime ships in the bundle.
+- **NVIDIA driver ≥ 580 (Linux, `tw-pearl-miner-3.7.3.tar.gz`) / ≥ 580.88 (Windows, `tw-pearl-miner-windows.zip`); drivers 570.26–579 on Linux use `tw-pearl-miner-3.7.3.c12.tar.gz`.** Nothing else to install — the CUDA runtime ships in the bundle.
 - The pool connection transport (TLS / plaintext) follows your `--pool` scheme prefix (see the command line above).
 
 > **Driver too old?** If the miner exits immediately with `cudaGetDeviceCount returned 0` or `pk_init failed`, your driver is below the minimum — **update the driver** (a driver-version issue, not a GPU problem). Check with `nvidia-smi`.

@@ -31,9 +31,9 @@
 
 | 系统 | NVIDIA 驱动 | 下载 |
 |---|---|---|
-| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.2/tw-pearl-miner-windows.zip) |
-| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-3.7.2.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.2/tw-pearl-miner-3.7.2.tar.gz) |
-| **Linux / HiveOS / MMPOS**（旧驱动） | 570.26 – 579 | [tw-pearl-miner-3.7.2.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.2/tw-pearl-miner-3.7.2.c12.tar.gz) |
+| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.3/tw-pearl-miner-windows.zip) |
+| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-3.7.3.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.3/tw-pearl-miner-3.7.3.tar.gz) |
+| **Linux / HiveOS / MMPOS**（旧驱动） | 570.26 – 579 | [tw-pearl-miner-3.7.3.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.3/tw-pearl-miner-3.7.3.c12.tar.gz) |
 
 ## 快速开始
 
@@ -59,8 +59,8 @@ pearl-gpu-miner.exe --pool us.pearl.herominers.com:1200 --wallet YOUR_WALLET.wor
 curl -fsSL https://github.com/egg5233/tw-pearl-miner/raw/main/install.sh | bash
 
 # ……或手动：
-wget https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.2/tw-pearl-miner-3.7.2.tar.gz          # 驱动低于 580 请改用 tw-pearl-miner-3.7.2.c12.tar.gz
-tar -xzf tw-pearl-miner-3.7.2.tar.gz && cd tw-pearl-miner
+wget https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.3/tw-pearl-miner-3.7.3.tar.gz          # 驱动低于 580 请改用 tw-pearl-miner-3.7.3.c12.tar.gz
+tar -xzf tw-pearl-miner-3.7.3.tar.gz && cd tw-pearl-miner
 nano start.sh          # 设置 WALLET=你的 prl1... 地址、POOL=你的矿池地址
 bash start.sh          # 可选：bash start.sh <worker名称>
 ```
@@ -95,7 +95,7 @@ pearl-gpu-miner --pool <矿池地址> --wallet <prl1...地址> [--worker <名称
 **系统要求**
 - **NVIDIA 显卡，Ampere 或更新**（RTX 30 / 40 / 50、A100、H100）。RTX 20 系（Turing，含 Tensor Core）自 v2.0.3 起支持；GTX 16xx（无 Tensor Core）及更早显卡不支持。
 - **显存 ≥ 8 GB**。8 GB / 10 GB 显卡（如 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G）自 v2.0.1 起**自动启用低显存模式**，速度不打折；≥ 12 GB 显卡行为完全不变。显存确实不足时会显示清晰的中英文提示并跳过该卡。
-- **NVIDIA 驱动 ≥ 580（Linux，`tw-pearl-miner-3.7.2.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驱动 570.26–579 请用 `tw-pearl-miner-3.7.2.c12.tar.gz`**。无需安装其他东西 —— CUDA 运行时已打包在内。
+- **NVIDIA 驱动 ≥ 580（Linux，`tw-pearl-miner-3.7.3.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驱动 570.26–579 请用 `tw-pearl-miner-3.7.3.c12.tar.gz`**。无需安装其他东西 —— CUDA 运行时已打包在内。
 - 矿池连接方式（TLS / 明文）取决于你的 `--pool` 协议前缀（见上面命令行说明）。
 
 > **驱动太旧？** 如果矿工一启动就退出并报 `cudaGetDeviceCount returned 0` 或 `pk_init failed`，说明驱动低于最低要求 —— 请**更新驱动**（这是驱动版本问题，不是显卡问题）。用 `nvidia-smi` 查看。
