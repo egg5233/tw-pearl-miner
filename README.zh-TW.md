@@ -4,6 +4,18 @@
 
 **長期持續挖礦的開發者費用為 0.5%。** 挖礦程式啟動時會顯示此費率。每次啟動後的前幾分鐘內會有一次收費時段。若只挖很短的時間或經常重啟，實際費率可能高於 0.5%。
 
+## 4.0.0：FP8（憑證 v4）
+
+- 礦池開始派發憑證 v4 工作時，礦工程式會自動由 int8 改挖 FP8，無需重新啟動或更改設定。
+  **網路切換後舊版本將無法挖礦**，請在切換前更新。切換時間由 Pearl 網路決定。
+- FP8 支援的顯卡：RTX 50 系列與 RTX PRO Blackwell 顯卡，以及 Linux 上的 B200。其他顯卡會在記錄中說明並等待 int8 工作，其餘顯卡照常挖礦。
+- B200 預設以 4 倍列數挖 FP8；若礦池拒絕此提交，請加上 `--fp8-rows 1` 改回原本大小。
+- 顯卡在 FP8 挖礦中發生嚴重錯誤時，礦工程式會自行重新啟動以恢復顯卡（所有顯卡暫停數秒）。一小時內重新啟動 3 次後，若還有其他顯卡能繼續挖 FP8，礦工程式會再重新啟動一次並將一張卡暫停 FP8，計數重新開始；否則該卡暫停 FP8。重新啟動礦工程式即可再試，並請檢查該卡的散熱、供電與時脈。Windows 請保持視窗開啟。
+- `--fp8-k 1024`：FP8 提交較小，適合上傳頻寬較慢的礦機。
+- 較小的提交（選用，適合上傳頻寬較慢的礦機）：加上 `--fp8-operands repeat` 後，每張顯卡的兩個 FP8 運算矩陣各以自己的一列隨機基準數值重複組成；每一列在使用前先以網路本身的規則檢查，顯卡仍完整計算每一次乘法，並適用相同的驗證規則。只有傳送的資料變小，且只在接受壓縮提交的礦池上變小（測試礦池上每份壓縮後的證明欄位中位數約 12 KB，未開啟時約 356 KB）。未加此選項時 FP8 運算資料完全隨機，與原本相同；若礦池拒絕這些提交請移除此選項。FP8 啟動訊息會顯示「operands repeat」或「operands random」。
+- RTX 5090：新增第二種核心。全部為 RTX 5090、且未指定核心或形狀選項的礦機，會在挖 int8 工作時於啟動後量測兩種核心（約 7 分鐘，礦工程式會自行重新啟動兩到三次）。量測完成時，新核心須比預設核心的平均快至少 1% 才會採用；指定 `--kernel-tier rs` 或 `--kernel-tier tc` 可略過量測。若量測中無法安全地重新啟動，會停止量測並保留目前的核心直到下次重新啟動。若礦池將新核心的份額判為無效，礦工程式會在本次執行改回預設核心：量測中或停止量測時仍在新核心者，一次即改回；量測後採用或以 `--kernel-tier tc` 指定者，連續三次才改回。
+- 修正：gateway（solo）模式找到的區塊之前無法被接受。
+
 ## 預期算力 (挖礦程式顯示值) rank 128
 
 每張卡在挖礦程式**自動選擇**形狀下的大致 Pearl 算力（**預設頻率**）。功耗牆 / 超頻可再加幾個百分點；**實際數值依礦池 / 難度而異**，也因主機與散熱不同。
@@ -32,9 +44,9 @@
 
 | 系統 | NVIDIA 驅動 | 下載 |
 |---|---|---|
-| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.4/tw-pearl-miner-windows.zip) |
-| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-3.7.4.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.4/tw-pearl-miner-3.7.4.tar.gz) |
-| **Linux / HiveOS / MMPOS**（舊驅動） | 570.26 – 579 | [tw-pearl-miner-3.7.4.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.4/tw-pearl-miner-3.7.4.c12.tar.gz) |
+| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-windows.zip) |
+| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-4.0.0.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-4.0.0.tar.gz) |
+| **Linux / HiveOS / MMPOS**（舊驅動） | 570.26 – 579 | [tw-pearl-miner-4.0.0.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-4.0.0.c12.tar.gz) |
 
 ## 快速開始
 
@@ -62,8 +74,8 @@ pearl-gpu-miner.exe --pool us.pearl.herominers.com:1200 --wallet YOUR_WALLET.wor
 curl -fsSL https://github.com/egg5233/tw-pearl-miner/raw/main/install.sh | bash
 
 # ……或手動：
-wget https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.4/tw-pearl-miner-3.7.4.tar.gz          # 驅動低於 580 請改用 tw-pearl-miner-3.7.4.c12.tar.gz
-tar -xzf tw-pearl-miner-3.7.4.tar.gz && cd tw-pearl-miner
+wget https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-4.0.0.tar.gz          # 驅動低於 580 請改用 tw-pearl-miner-4.0.0.c12.tar.gz
+tar -xzf tw-pearl-miner-4.0.0.tar.gz && cd tw-pearl-miner
 nano start.sh          # 設定 WALLET=你的 prl1... 位址、POOL=你的礦池位址
 bash start.sh          # 選用：bash start.sh <worker名稱>
 ```
@@ -98,7 +110,7 @@ pearl-gpu-miner --pool <礦池位址> --wallet <prl1...位址> [--worker <名稱
 **系統需求**
 - **NVIDIA 顯示卡，Ampere 或更新**（RTX 30 / 40 / 50、A100、H100）。RTX 20 系（Turing，含 Tensor Core）自 v2.0.3 起支援；GTX 16xx（無 Tensor Core）及更早顯示卡不支援。
 - **顯示記憶體 ≥ 8 GB**。8 GB / 10 GB 顯示卡（如 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G）自 v2.0.1 起**自動啟用低顯示記憶體模式**，速度不打折；≥ 12 GB 顯示卡行為完全不變。顯示記憶體確實不足時會顯示清晰的中英文提示並跳過該卡。
-- **NVIDIA 驅動程式 ≥ 580（Linux，`tw-pearl-miner-3.7.4.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驅動 570.26–579 請用 `tw-pearl-miner-3.7.4.c12.tar.gz`**。不需要安裝其他東西 —— CUDA 執行階段已打包在內。
+- **NVIDIA 驅動程式 ≥ 580（Linux，`tw-pearl-miner-4.0.0.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驅動 570.26–579 請用 `tw-pearl-miner-4.0.0.c12.tar.gz`**。不需要安裝其他東西 —— CUDA 執行階段已打包在內。
 - 礦池連線方式（TLS / 明文）取決於你的 `--pool` 協定前綴（見上面指令列說明）。
 
 > **驅動程式太舊？** 如果挖礦程式一啟動就退出並回報 `cudaGetDeviceCount returned 0` 或 `pk_init failed`，表示驅動低於最低需求 —— 請**更新驅動程式**（這是驅動版本問題，不是顯示卡問題）。用 `nvidia-smi` 查看。

@@ -4,6 +4,35 @@
 
 **The ongoing dev fee is 0.5%.** The miner shows this rate at startup. A fee window opens during the first few minutes of mining after each start. Very short sessions or frequent restarts can raise the effective fee above 0.5%.
 
+## 4.0.0: FP8 (certificate v4)
+
+- The miner switches from int8 to FP8 by itself when the pool sends certificate-v4 work: no restart, no setting.
+  **Older releases cannot mine after the network switches** — update before it. The network decides when.
+- FP8 runs on RTX 50 series and RTX PRO Blackwell cards, and on the B200 (Linux). Other cards say so in the log and
+  wait for int8 work; the other cards go on.
+- A B200 mines FP8 with 4 times the rows by default; `--fp8-rows 1` goes back to the normal size for a pool that
+  refuses those shares.
+- If a card hits a serious error while mining FP8, the miner restarts itself to get the cards back (every card
+  pauses a few seconds). After 3 such restarts in an hour, if another card can go on mining FP8, the miner restarts
+  once more with one card left out of FP8 and the count starts again; otherwise that card stops mining FP8. Restart the miner to try a card again, and check its cooling, power and clocks. On Windows, leave the miner
+  window open.
+- `--fp8-k 1024`: smaller FP8 shares, for a slow upload.
+- Smaller shares (optional, for rigs with a slow upload). With `--fp8-operands repeat`, each of a card's two FP8
+  matrices repeats its own random base row; each row is checked with the network's own rule before use, the card
+  still computes every multiplication, and the same verification rules apply. Only the bytes sent shrink, and
+  only at a pool that accepts compressed shares (median compressed proof field per share about 12 KB instead of
+  about 356 KB at the test pool). Without the option the FP8 operands are fully random, as before; remove it if a
+  pool refuses these shares. The FP8 start line includes "operands repeat" or "operands random".
+- RTX 5090: a second kernel tier. A rig of only RTX 5090 cards, with no tier, kernel or shape option, measures both
+  tiers on int8 work when it starts (about 7 minutes, the miner restarts itself two or three times). When the
+  comparison completes, it keeps the new tier only if it is at least 1% faster than the default tier's average;
+  `--kernel-tier rs` or `--kernel-tier tc` skips the measuring. If the miner cannot restart safely during the
+  measuring, it stops measuring and keeps the tier it is on until its next restart. If a pool refuses the new tier's
+  shares as invalid, the miner goes back to the default tier for the run: after one while it is measuring or when it
+  stopped measuring on the new tier, after three in a row for a tier it measured and kept or one chosen with
+  `--kernel-tier tc`.
+- Fixed: blocks found in gateway (solo) mode were not accepted.
+
 ## Expected hashrate (*miner-displayed *default oc/pl *tested on random vast gpu) RANK 128
 
 | 50 | TH/s | 40 | TH/s | 30 | TH/s | DC | TH/s |
@@ -82,7 +111,7 @@ The miner auto-picks the best matrix shape for your card, prints a periodic hash
 **Requirements**
 - **NVIDIA GPU, Ampere or newer** (RTX 30 / 40 / 50, A100, H100). RTX 20-series (Turing, tensor-core) supported since v2.0.3; GTX 16xx (no tensor cores) and pre-Turing not supported.
 - **≥ 8 GB VRAM.** 8 GB / 10 GB cards (e.g. 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G) **automatically use the low-VRAM mode** since v2.0.1 — no speed penalty; ≥ 12 GB cards are completely unchanged. If VRAM is genuinely insufficient, the miner shows a clear bilingual message and skips the card.
-- **NVIDIA driver ≥ 580 (Linux, `tw-pearl-miner-3.7.4.tar.gz`) / ≥ 580.88 (Windows, `tw-pearl-miner-windows.zip`); drivers 570.26–579 on Linux use `tw-pearl-miner-3.7.4.c12.tar.gz`.** Nothing else to install — the CUDA runtime ships in the bundle.
+- **NVIDIA driver ≥ 580 (Linux, `tw-pearl-miner-4.0.0.tar.gz`) / ≥ 580.88 (Windows, `tw-pearl-miner-windows.zip`); drivers 570.26–579 on Linux use `tw-pearl-miner-4.0.0.c12.tar.gz`.** Nothing else to install — the CUDA runtime ships in the bundle.
 - The pool connection transport (TLS / plaintext) follows your `--pool` scheme prefix (see the command line above).
 
 > **Driver too old?** If the miner exits immediately with `cudaGetDeviceCount returned 0` or `pk_init failed`, your driver is below the minimum — **update the driver** (a driver-version issue, not a GPU problem). Check with `nvidia-smi`.

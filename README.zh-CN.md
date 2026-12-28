@@ -5,6 +5,18 @@
 **长期持续挖矿的开发者费用为 0.5%。** 挖矿程序启动时会显示此费率。每次启动后的前几分钟内会有一次收费时段。如果挖矿时间很短或经常重启，实际费率可能高于 0.5%。
 
 
+## 4.0.0：FP8（证书 v4）
+
+- 矿池开始下发证书 v4 工作时，挖矿程序会自动由 int8 改挖 FP8，无需重新启动或更改设置。
+  **网络切换后旧版本将无法挖矿**，请在切换前更新。切换时间由 Pearl 网络决定。
+- FP8 支持的显卡：RTX 50 系列与 RTX PRO Blackwell 显卡，以及 Linux 上的 B200。其他显卡会在日志中说明并等待 int8 工作，其余显卡照常挖矿。
+- B200 默认以 4 倍行数挖 FP8；若矿池拒绝此提交，请加上 `--fp8-rows 1` 改回原本大小。
+- 显卡在 FP8 挖矿中发生严重错误时，挖矿程序会自行重新启动以恢复显卡（所有显卡暂停数秒）。一小时内重新启动 3 次后，若还有其他显卡能继续挖 FP8，挖矿程序会再重新启动一次并将一张卡暂停 FP8，计数重新开始；否则该卡暂停 FP8。重新启动挖矿程序即可再试，并请检查该卡的散热、供电与频率。Windows 请保持窗口打开。
+- `--fp8-k 1024`：FP8 提交较小，适合上传带宽较慢的矿机。
+- 较小的提交（可选，适合上传带宽较慢的矿机）：加上 `--fp8-operands repeat` 后，每张显卡的两个 FP8 运算矩阵各以自己的一行随机基准数值重复组成；每一行在使用前先用网络本身的规则检查，显卡仍完整计算每一次乘法，并适用相同的验证规则。只有发送的数据变小，且只在接受压缩提交的矿池上变小（测试矿池上每份压缩后的证明字段中位数约 12 KB，未开启时约 356 KB）。未加此选项时 FP8 运算数据完全随机，与原来相同；如果矿池拒绝这些提交请移除此选项。FP8 启动信息会显示「operands repeat」或「operands random」。
+- RTX 5090：新增第二种核心。全部为 RTX 5090、且未指定核心或形状选项的矿机，会在挖 int8 工作时于启动后测量两种核心（约 7 分钟，矿工程序会自行重新启动两到三次）。测量完成时，新核心须比默认核心的平均快至少 1% 才会采用；指定 `--kernel-tier rs` 或 `--kernel-tier tc` 可跳过测量。若测量中无法安全地重新启动，会停止测量并保留当前的核心直到下次重新启动。若矿池将新核心的份额判为无效，挖矿程序会在本次运行改回默认核心：测量中或停止测量时仍在新核心者，一次即改回；测量后采用或以 `--kernel-tier tc` 指定者，连续三次才改回。
+- 修复：gateway（solo）模式找到的区块之前无法被接受。
+
 ## 预期算力 (挖矿程序显示值*) , rank 128
 
 | 50 | TH/s | 40 | TH/s | 30 | TH/s | DC | TH/s |
@@ -31,9 +43,9 @@
 
 | 系统 | NVIDIA 驱动 | 下载 |
 |---|---|---|
-| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.4/tw-pearl-miner-windows.zip) |
-| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-3.7.4.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.4/tw-pearl-miner-3.7.4.tar.gz) |
-| **Linux / HiveOS / MMPOS**（旧驱动） | 570.26 – 579 | [tw-pearl-miner-3.7.4.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.4/tw-pearl-miner-3.7.4.c12.tar.gz) |
+| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-windows.zip) |
+| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-4.0.0.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-4.0.0.tar.gz) |
+| **Linux / HiveOS / MMPOS**（旧驱动） | 570.26 – 579 | [tw-pearl-miner-4.0.0.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-4.0.0.c12.tar.gz) |
 
 ## 快速开始
 
@@ -59,8 +71,8 @@ pearl-gpu-miner.exe --pool us.pearl.herominers.com:1200 --wallet YOUR_WALLET.wor
 curl -fsSL https://github.com/egg5233/tw-pearl-miner/raw/main/install.sh | bash
 
 # ……或手动：
-wget https://github.com/egg5233/tw-pearl-miner/releases/download/v3.7.4/tw-pearl-miner-3.7.4.tar.gz          # 驱动低于 580 请改用 tw-pearl-miner-3.7.4.c12.tar.gz
-tar -xzf tw-pearl-miner-3.7.4.tar.gz && cd tw-pearl-miner
+wget https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-4.0.0.tar.gz          # 驱动低于 580 请改用 tw-pearl-miner-4.0.0.c12.tar.gz
+tar -xzf tw-pearl-miner-4.0.0.tar.gz && cd tw-pearl-miner
 nano start.sh          # 设置 WALLET=你的 prl1... 地址、POOL=你的矿池地址
 bash start.sh          # 可选：bash start.sh <worker名称>
 ```
@@ -95,7 +107,7 @@ pearl-gpu-miner --pool <矿池地址> --wallet <prl1...地址> [--worker <名称
 **系统要求**
 - **NVIDIA 显卡，Ampere 或更新**（RTX 30 / 40 / 50、A100、H100）。RTX 20 系（Turing，含 Tensor Core）自 v2.0.3 起支持；GTX 16xx（无 Tensor Core）及更早显卡不支持。
 - **显存 ≥ 8 GB**。8 GB / 10 GB 显卡（如 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G）自 v2.0.1 起**自动启用低显存模式**，速度不打折；≥ 12 GB 显卡行为完全不变。显存确实不足时会显示清晰的中英文提示并跳过该卡。
-- **NVIDIA 驱动 ≥ 580（Linux，`tw-pearl-miner-3.7.4.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驱动 570.26–579 请用 `tw-pearl-miner-3.7.4.c12.tar.gz`**。无需安装其他东西 —— CUDA 运行时已打包在内。
+- **NVIDIA 驱动 ≥ 580（Linux，`tw-pearl-miner-4.0.0.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驱动 570.26–579 请用 `tw-pearl-miner-4.0.0.c12.tar.gz`**。无需安装其他东西 —— CUDA 运行时已打包在内。
 - 矿池连接方式（TLS / 明文）取决于你的 `--pool` 协议前缀（见上面命令行说明）。
 
 > **驱动太旧？** 如果矿工一启动就退出并报 `cudaGetDeviceCount returned 0` 或 `pk_init failed`，说明驱动低于最低要求 —— 请**更新驱动**（这是驱动版本问题，不是显卡问题）。用 `nvidia-smi` 查看。
