@@ -8,24 +8,26 @@
 
 | 50 | TH/s | 40 | TH/s | 30 | TH/s | DC | TH/s |
 |---|---|---|---|---|---|---|---|
-| 5090 | 456.8@575w | 4090 | 356.9@450w | 3090 | TBD | A100 | 160.8@250w |
-| 5080 | 238.8@360w | 4080S | 230.1@320w | 3080Ti | TBD | H100 | 668.1@700w |
+| 5090 | 456.8@575w | 4090 | 356.9@450w | 3090 | 140.7@350w | A100 | 160.8@250w |
+| 5080 | 238.8@360w | 4080S | 230.1@320w | 3080Ti | 141.9@350w | H100 | 668.1@700w |
 | 5070Ti | 199.4@300w | 4080 | 215.6@320w | 3080 | TBD| B200 | 1314.6@1000w |
 | 5070 | 134.9@180w | 4070TS | 191.5@285w | 3070Ti | TBD | PRO6000 | TBD |
-| 5060Ti | 99.6@180w | 4070Ti | 178.5@285w | 3070 | TBD |  |  |
-| 5060 | 82.6@145w | 4070S | 161.4@220w | 3060Ti | TBD |  |  |
+| 5060Ti | 99.6@180w | 4070Ti | 178.5@285w | 3070 | 87.0@220w |  |  |
+| 5060 | 82.6@145w | 4070S | 161.4@220w | 3060Ti | 74.4@220w |  |  |
 |  | | 4070 | 132.1@200w | 3060 | TBD |  |  |
 |  | | 4060Ti | 79.6@165w |  |  |  |  |
 |  |  | 4060 | 56.4@115w |  |  |  |  |
 
-**How these numbers were measured** (50-series column: the open engine of v4.1.1, except the 5060Ti, which is v3.6.0; 40-series column: v3.7.0; DC column: v3.6.0, B200 v4.0.0)
+**How these numbers were measured** (50-series column: the open engine of v4.1.1, except the 5060Ti, which is v3.6.0; 40-series column: v3.7.0; 30-series column: v3.7.2 for the 3090 and 3080Ti, v3.7.3 for the 3070 and 3060Ti; DC column: v3.6.0, B200 v4.0.0)
 - The table shows the miner’s displayed hashrate before the dev fee, averaged over 5–15 minutes after warm-up (new 50-series figures: next line). Pool credit varies with luck and difficulty.
 - **New 50-series figures:** int8 work from a local test pool, test builds of the v4.1 line with the same GPU mining code as v4.1.1; the average of two runs of about 5 minutes per card, the first 2 minutes of each run left out (second 5060: two runs of 2.5 minutes).
 - **Conditions:** rented cloud GPUs (mostly vast.ai), no clock or power settings changed by us, each card at its default power limit except the 5070 (the `@…w` value is that limit, not the measured draw), Linux drivers 580–620.
+- **30-series figures:** mining on a pool, 5 to 24 minutes per card after warm-up, with the CUDA 13.1 package on Linux (driver 580 or newer). The `.c12` package does not have the faster kernel for these cards. The 3080, 3070Ti and 3060 do not use it either and have not been measured.
+- **3070 and 3060Ti:** default limits differ between boards. The 3070 cell is a 220 W card; an LHR card with a 240 W default gave 92.2. The 3060Ti cell is an LHR card.
 - **Which card:** where several cards of a model were tested, the cell shows the lowest.
 - **5070:** the host had set this card’s limit to 180 W (default 250 W). The open engine has not been measured at 250 W; v3.6.0 gave 131.0 there.
 - **5060Ti:** still the v3.6.0 figure. The two cards tested with the open engine stayed at lower clocks (2520 and 2287 MHz, against 2737 MHz for the v3.6.0 card) and gave 92.7 and 84.0, 1.2% and 1.1% more than the miner’s own kernel on the same card.
-- **Cards tested per model** (range, TH/s): 5090 1 · 5080 1 · 5070Ti 1 · 5070 1 · 5060Ti 16GB 1 · 5060 2 (82.6–84.5) · A100 1 (PCIe, 250 W) · H100 1 (SXM, 700 W) · 4090 2 (356.9–359.9) · 4080S 2 (230.1–232.2) · 4080 2 (215.6–222.8) · 4070TS 2 (191.5–195.3) · 4070Ti 1 · 4070S 1 · 4070 1 (GDDR6X board).
+- **Cards tested per model** (range, TH/s): 5090 1 · 5080 1 · 5070Ti 1 · 5070 1 · 5060Ti 16GB 1 · 5060 2 (82.6–84.5) · A100 1 (PCIe, 250 W) · H100 1 (SXM, 700 W) · 4090 2 (356.9–359.9) · 4080S 2 (230.1–232.2) · 4080 2 (215.6–222.8) · 4070TS 2 (191.5–195.3) · 4070Ti 1 · 4070S 1 · 4070 1 (GDDR6X board) · 3090 3 (140.7–146.2) · 3080Ti 2 (141.9–142.6) · 3070 2 (87.0–92.2) · 3060Ti 1.
 - B200: int8, v4.0.0, 3 minutes on one card with a local test pool. 4060Ti and 4060: earlier figures, not re-measured. TBD = not measured yet.
 
 
