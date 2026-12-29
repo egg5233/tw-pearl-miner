@@ -4,50 +4,6 @@
 
 **The ongoing dev fee is 0.5%.** The miner shows this rate at startup. A fee window opens during the first few minutes of mining after each start. Very short sessions or frequent restarts can raise the effective fee above 0.5%.
 
-## 4.0.0: FP8 (certificate v4)
-
-- The miner switches from int8 to FP8 by itself when the pool sends certificate-v4 work: no restart, no setting.
-  **Older releases cannot mine after the network switches** — update before it. The network decides when.
-- FP8 runs on RTX 50 series and RTX PRO Blackwell cards, and on the B200 (Linux). Other cards say so in the log and
-  wait for int8 work; the other cards go on.
-- A B200 mines FP8 with 4 times the rows by default; `--fp8-rows 1` goes back to the normal size for a pool that
-  refuses those shares.
-- If a card hits a serious error while mining FP8, the miner restarts itself to get the cards back (every card
-  pauses a few seconds). After 3 such restarts in an hour, if another card can go on mining FP8, the miner restarts
-  once more with one card left out of FP8 and the count starts again; otherwise that card stops mining FP8. Restart the miner to try a card again, and check its cooling, power and clocks. On Windows, leave the miner
-  window open.
-- `--fp8-k 1024`: smaller FP8 shares, for a slow upload.
-- Smaller shares (optional, for rigs with a slow upload). With `--fp8-operands repeat`, each of a card's two FP8
-  matrices repeats its own random base row; each row is checked with the network's own rule before use, the card
-  still computes every multiplication, and the same verification rules apply. Only the bytes sent shrink, and
-  only at a pool that accepts compressed shares (median compressed proof field per share about 12 KB instead of
-  about 356 KB at the test pool). Without the option the FP8 operands are fully random, as before; remove it if a
-  pool refuses these shares. The FP8 start line includes "operands repeat" or "operands random".
-- RTX 5090: a second kernel tier, used only when the open engine (4.1.1, below) is off. In that case a rig of only
-  RTX 5090 cards, with no tier, kernel or shape option, measures both
-  tiers on int8 work when it starts (about 7 minutes, the miner restarts itself two or three times). When the
-  comparison completes, it keeps the new tier only if it is at least 1% faster than the default tier's average;
-  `--kernel-tier rs` or `--kernel-tier tc` skips the measuring. If the miner cannot restart safely during the
-  measuring, it stops measuring and keeps the tier it is on until its next restart. If a pool refuses the new tier's
-  shares as invalid, the miner goes back to the default tier for the run: after one while it is measuring or when it
-  stopped measuring on the new tier, after three in a row for a tier it measured and kept or one chosen with
-  `--kernel-tier tc`.
-- Fixed: blocks found in gateway (solo) mode were not accepted.
-
-## 4.1.1: the open engine on RTX 50 cards
-
-On RTX 50 GeForce cards (RTX 5090, 5080, 5070 Ti, 5070, 5060 Ti, 5060) the miner mines int8 with the open-source
-engine pearl-open-miner (MIT licence; the licence text is LICENSE-pearl-open-miner in the download). The start lines
-say so ("engine : open engine ..."). The engine needs NVIDIA driver 580 or newer: on an older driver the miner says
-"the open engine does not run on this card (the driver reported an error)" and mines with its own kernel, which is
-expected; update the driver to 580 or newer to use the engine. A card the engine cannot take for another reason
-(another model, too little free memory, a failed start check) also mines with the miner's own kernel; the other cards
-are not affected. If the engine fails while mining, or a pool keeps refusing its shares (three refused as invalid in a
-row, or ten refusals of any kind other than stale or duplicate in a row, with no accepted share between), the miner
-restarts itself once and every card uses its own kernel until you start it again. `--open-engine off` always uses the
-miner's own kernel; so do `--kernel-tier`, `--k`, `--shape` and `--mode b`. FP8 work and gateway (solo) mode always
-use the miner's own kernel.
-
 ## Expected hashrate (*miner-displayed *default oc/pl *tested on random vast gpu) RANK 128
 
 | 50 | TH/s | 40 | TH/s | 30 | TH/s | DC | TH/s |
