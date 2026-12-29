@@ -23,7 +23,8 @@
   only at a pool that accepts compressed shares (median compressed proof field per share about 12 KB instead of
   about 356 KB at the test pool). Without the option the FP8 operands are fully random, as before; remove it if a
   pool refuses these shares. The FP8 start line includes "operands repeat" or "operands random".
-- RTX 5090: a second kernel tier. A rig of only RTX 5090 cards, with no tier, kernel or shape option, measures both
+- RTX 5090: a second kernel tier, used only when the open engine (4.1.1, below) is off. In that case a rig of only
+  RTX 5090 cards, with no tier, kernel or shape option, measures both
   tiers on int8 work when it starts (about 7 minutes, the miner restarts itself two or three times). When the
   comparison completes, it keeps the new tier only if it is at least 1% faster than the default tier's average;
   `--kernel-tier rs` or `--kernel-tier tc` skips the measuring. If the miner cannot restart safely during the
@@ -32,6 +33,20 @@
   stopped measuring on the new tier, after three in a row for a tier it measured and kept or one chosen with
   `--kernel-tier tc`.
 - Fixed: blocks found in gateway (solo) mode were not accepted.
+
+## 4.1.1: the open engine on RTX 50 cards
+
+On RTX 50 GeForce cards (RTX 5090, 5080, 5070 Ti, 5070, 5060 Ti, 5060) the miner mines int8 with the open-source
+engine pearl-open-miner (MIT licence; the licence text is LICENSE-pearl-open-miner in the download). The start lines
+say so ("engine : open engine ..."). The engine needs NVIDIA driver 580 or newer: on an older driver the miner says
+"the open engine does not run on this card (the driver reported an error)" and mines with its own kernel, which is
+expected; update the driver to 580 or newer to use the engine. A card the engine cannot take for another reason
+(another model, too little free memory, a failed start check) also mines with the miner's own kernel; the other cards
+are not affected. If the engine fails while mining, or a pool keeps refusing its shares (three refused as invalid in a
+row, or ten refusals of any kind other than stale or duplicate in a row, with no accepted share between), the miner
+restarts itself once and every card uses its own kernel until you start it again. `--open-engine off` always uses the
+miner's own kernel; so do `--kernel-tier`, `--k`, `--shape` and `--mode b`. FP8 work and gateway (solo) mode always
+use the miner's own kernel.
 
 ## Expected hashrate (*miner-displayed *default oc/pl *tested on random vast gpu) RANK 128
 
@@ -105,13 +120,15 @@ pearl-gpu-miner --pool <pool> --wallet <prl1...address> [--worker <name>] [--gpu
 - `--no-tui` (v2.0.2): use the classic single-line output. A full-screen UI (live per-card hashrate, temps, shares and a log panel) is enabled automatically in an interactive terminal; redirected / scripted / HiveOS environments fall back to line mode automatically.
 - `--password <string>` (v2.0.8): stratum password. On **AlphaPool** (`*.alphapool.tech`) this pins static share difficulty via the password field, e.g. `--password 'x;d=65536'`. Other Pearl dialects ignore it.
 - `--diff <N>` (v2.0.8): convenience for `--password 'x;d=N'` — pin **AlphaPool** static difficulty to `N` (pool minimum **20000**; `--diff 0` or any non-numeric value is rejected). Recommended on fast cards so the share rate doesn't outrun submission, e.g. a 5090 → `--diff 131072`.
+- `--open-engine <on|off>` (v4.1.1): int8 on RTX 50 cards: `on` (default) uses the open engine pearl-open-miner; `off` uses the miner's own kernel.
+- On Linux, run the miner directly. Do not launch it through an LD_PRELOAD wrapper (for example `stdbuf`, used to line-buffer output); the miner exits at startup in that case. If you need line-by-line logs, use a method that does not rely on LD_PRELOAD.
 
 The miner auto-picks the best matrix shape for your card, prints a periodic hashrate line, mines until you stop it (Ctrl+C), and **auto-reconnects** through pool restarts / network blips / stalled links.
 
 **Requirements**
 - **NVIDIA GPU, Ampere or newer** (RTX 30 / 40 / 50, A100, H100). RTX 20-series (Turing, tensor-core) supported since v2.0.3; GTX 16xx (no tensor cores) and pre-Turing not supported.
 - **≥ 8 GB VRAM.** 8 GB / 10 GB cards (e.g. 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G) **automatically use the low-VRAM mode** since v2.0.1 — no speed penalty; ≥ 12 GB cards are completely unchanged. If VRAM is genuinely insufficient, the miner shows a clear bilingual message and skips the card.
-- **NVIDIA driver ≥ 580 (Linux, `tw-pearl-miner-4.0.0.tar.gz`) / ≥ 580.88 (Windows, `tw-pearl-miner-windows.zip`); drivers 570.26–579 on Linux use `tw-pearl-miner-4.0.0.c12.tar.gz`.** Nothing else to install — the CUDA runtime ships in the bundle.
+- **NVIDIA driver ≥ 580 (Linux, `tw-pearl-miner-4.1.1.tar.gz`) / ≥ 580.88 (Windows, `tw-pearl-miner-windows.zip`); drivers 570.26–579 on Linux use `tw-pearl-miner-4.1.1.c12.tar.gz`.** Nothing else to install — the CUDA runtime ships in the bundle.
 - The pool connection transport (TLS / plaintext) follows your `--pool` scheme prefix (see the command line above).
 
 > **Driver too old?** If the miner exits immediately with `cudaGetDeviceCount returned 0` or `pk_init failed`, your driver is below the minimum — **update the driver** (a driver-version issue, not a GPU problem). Check with `nvidia-smi`.

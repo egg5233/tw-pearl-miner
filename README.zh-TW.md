@@ -13,8 +13,12 @@
 - 顯卡在 FP8 挖礦中發生嚴重錯誤時，礦工程式會自行重新啟動以恢復顯卡（所有顯卡暫停數秒）。一小時內重新啟動 3 次後，若還有其他顯卡能繼續挖 FP8，礦工程式會再重新啟動一次並將一張卡暫停 FP8，計數重新開始；否則該卡暫停 FP8。重新啟動礦工程式即可再試，並請檢查該卡的散熱、供電與時脈。Windows 請保持視窗開啟。
 - `--fp8-k 1024`：FP8 提交較小，適合上傳頻寬較慢的礦機。
 - 較小的提交（選用，適合上傳頻寬較慢的礦機）：加上 `--fp8-operands repeat` 後，每張顯卡的兩個 FP8 運算矩陣各以自己的一列隨機基準數值重複組成；每一列在使用前先以網路本身的規則檢查，顯卡仍完整計算每一次乘法，並適用相同的驗證規則。只有傳送的資料變小，且只在接受壓縮提交的礦池上變小（測試礦池上每份壓縮後的證明欄位中位數約 12 KB，未開啟時約 356 KB）。未加此選項時 FP8 運算資料完全隨機，與原本相同；若礦池拒絕這些提交請移除此選項。FP8 啟動訊息會顯示「operands repeat」或「operands random」。
-- RTX 5090：新增第二種核心。全部為 RTX 5090、且未指定核心或形狀選項的礦機，會在挖 int8 工作時於啟動後量測兩種核心（約 7 分鐘，礦工程式會自行重新啟動兩到三次）。量測完成時，新核心須比預設核心的平均快至少 1% 才會採用；指定 `--kernel-tier rs` 或 `--kernel-tier tc` 可略過量測。若量測中無法安全地重新啟動，會停止量測並保留目前的核心直到下次重新啟動。若礦池將新核心的份額判為無效，礦工程式會在本次執行改回預設核心：量測中或停止量測時仍在新核心者，一次即改回；量測後採用或以 `--kernel-tier tc` 指定者，連續三次才改回。
+- RTX 5090：新增第二種核心，僅在未使用開源引擎（4.1.1，見下節）時適用。此時，全部為 RTX 5090、且未指定核心或形狀選項的礦機，會在挖 int8 工作時於啟動後量測兩種核心（約 7 分鐘，礦工程式會自行重新啟動兩到三次）。量測完成時，新核心須比預設核心的平均快至少 1% 才會採用；指定 `--kernel-tier rs` 或 `--kernel-tier tc` 可略過量測。若量測中無法安全地重新啟動，會停止量測並保留目前的核心直到下次重新啟動。若礦池將新核心的份額判為無效，礦工程式會在本次執行改回預設核心：量測中或停止量測時仍在新核心者，一次即改回；量測後採用或以 `--kernel-tier tc` 指定者，連續三次才改回。
 - 修正：gateway（solo）模式找到的區塊之前無法被接受。
+
+## 4.1.1：RTX 50 系列的開源引擎
+
+RTX 50 系列 GeForce 顯卡（RTX 5090、5080、5070 Ti、5070、5060 Ti、5060）以開源引擎 pearl-open-miner（MIT 授權；授權條款為下載檔中的 LICENSE-pearl-open-miner）挖 int8，啟動訊息會顯示「engine : open engine ...」。此引擎需要 NVIDIA 驅動 580 或更新版本：驅動較舊時，礦工程式會顯示「the open engine does not run on this card (the driver reported an error)」並以本身的核心挖礦，這是正常情況；將驅動更新至 580 或更新版本即可使用此引擎。因其他原因無法使用引擎的顯卡（其他型號、可用顯示記憶體不足、啟動檢查失敗）也會以礦工程式本身的核心挖礦，其餘顯卡不受影響。若引擎在挖礦中出錯，或礦池連續拒絕它的提交（連續 3 次被判為無效，或連續 10 次被拒且不是過期或重複，中間沒有被接受的提交），礦工程式會自行重新啟動一次，並在您再次啟動前讓所有顯卡使用本身的核心。`--open-engine off` 一律使用礦工程式本身的核心；指定 `--kernel-tier`、`--k`、`--shape` 或 `--mode b` 時亦同。FP8 工作與 gateway（solo）模式一律使用礦工程式本身的核心。
 
 ## 預期算力 (挖礦程式顯示值) rank 128
 
@@ -44,9 +48,9 @@
 
 | 系統 | NVIDIA 驅動 | 下載 |
 |---|---|---|
-| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-windows.zip) |
-| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-4.0.0.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-4.0.0.tar.gz) |
-| **Linux / HiveOS / MMPOS**（舊驅動） | 570.26 – 579 | [tw-pearl-miner-4.0.0.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-4.0.0.c12.tar.gz) |
+| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.1/tw-pearl-miner-windows.zip) |
+| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-4.1.1.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.1/tw-pearl-miner-4.1.1.tar.gz) |
+| **Linux / HiveOS / MMPOS**（舊驅動） | 570.26 – 579 | [tw-pearl-miner-4.1.1.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.1/tw-pearl-miner-4.1.1.c12.tar.gz) |
 
 ## 快速開始
 
@@ -74,8 +78,8 @@ pearl-gpu-miner.exe --pool us.pearl.herominers.com:1200 --wallet YOUR_WALLET.wor
 curl -fsSL https://github.com/egg5233/tw-pearl-miner/raw/main/install.sh | bash
 
 # ……或手動：
-wget https://github.com/egg5233/tw-pearl-miner/releases/download/v4.0.0/tw-pearl-miner-4.0.0.tar.gz          # 驅動低於 580 請改用 tw-pearl-miner-4.0.0.c12.tar.gz
-tar -xzf tw-pearl-miner-4.0.0.tar.gz && cd tw-pearl-miner
+wget https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.1/tw-pearl-miner-4.1.1.tar.gz          # 驅動低於 580 請改用 tw-pearl-miner-4.1.1.c12.tar.gz
+tar -xzf tw-pearl-miner-4.1.1.tar.gz && cd tw-pearl-miner
 nano start.sh          # 設定 WALLET=你的 prl1... 位址、POOL=你的礦池位址
 bash start.sh          # 選用：bash start.sh <worker名稱>
 ```
@@ -103,6 +107,8 @@ pearl-gpu-miner --pool <礦池位址> --wallet <prl1...位址> [--worker <名稱
 - `--no-tui`（v2.0.2）：使用經典單行輸出。預設在互動終端中自動啟用全螢幕介面（即時顯示各卡算力、溫度、份額與日誌）；重新導向 / 指令稿 / HiveOS 環境自動回退單行模式。
 - `--password <字串>`（v2.0.8）：stratum 密碼。在 **AlphaPool**（`*.alphapool.tech`）上透過密碼欄位鎖定靜態份額難度，例如 `--password 'x;d=65536'`；其他 Pearl 方言會忽略此參數。
 - `--diff <N>`（v2.0.8）：`--password 'x;d=N'` 的便捷寫法 —— 將 **AlphaPool** 靜態難度鎖定為 `N`（礦池最低 **20000**；`--diff 0` 或非數字會被拒絕）。建議高算力顯卡使用，避免份額提交頻率超過提交速度，例如 5090 → `--diff 131072`。
+- `--open-engine <on|off>`（v4.1.1）：int8 於 RTX 50 系列：`on`（預設）使用開源引擎 pearl-open-miner；`off` 使用礦工程式本身的核心。
+- Linux 上請直接執行礦工程式，不要透過 LD_PRELOAD 包裝工具啟動（例如用來逐行緩衝輸出的 `stdbuf`）；這類方式會使程式在啟動時立即結束。若需要逐行輸出紀錄，請改用不依賴 LD_PRELOAD 的方法。
 - `--pf`（v2.0.9）：將礦池標記為 **PearlFortune**。直連 PearlFortune 時會依主機名自動辨識（例如 `--pool jp.pearlfortune.org:8888`）；僅當透過本地轉發器連線（位址不是 pearlfortune 主機）時才需加上 `--pf`。
 
 挖礦程式會自動為你的顯示卡選擇最佳矩陣形狀，定期印出一行算力，持續挖礦直到你停止（Ctrl+C），並在礦池重啟 / 網路抖動 / 連線卡死時**自動重連**。
@@ -110,7 +116,7 @@ pearl-gpu-miner --pool <礦池位址> --wallet <prl1...位址> [--worker <名稱
 **系統需求**
 - **NVIDIA 顯示卡，Ampere 或更新**（RTX 30 / 40 / 50、A100、H100）。RTX 20 系（Turing，含 Tensor Core）自 v2.0.3 起支援；GTX 16xx（無 Tensor Core）及更早顯示卡不支援。
 - **顯示記憶體 ≥ 8 GB**。8 GB / 10 GB 顯示卡（如 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G）自 v2.0.1 起**自動啟用低顯示記憶體模式**，速度不打折；≥ 12 GB 顯示卡行為完全不變。顯示記憶體確實不足時會顯示清晰的中英文提示並跳過該卡。
-- **NVIDIA 驅動程式 ≥ 580（Linux，`tw-pearl-miner-4.0.0.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驅動 570.26–579 請用 `tw-pearl-miner-4.0.0.c12.tar.gz`**。不需要安裝其他東西 —— CUDA 執行階段已打包在內。
+- **NVIDIA 驅動程式 ≥ 580（Linux，`tw-pearl-miner-4.1.1.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驅動 570.26–579 請用 `tw-pearl-miner-4.1.1.c12.tar.gz`**。不需要安裝其他東西 —— CUDA 執行階段已打包在內。
 - 礦池連線方式（TLS / 明文）取決於你的 `--pool` 協定前綴（見上面指令列說明）。
 
 > **驅動程式太舊？** 如果挖礦程式一啟動就退出並回報 `cudaGetDeviceCount returned 0` 或 `pk_init failed`，表示驅動低於最低需求 —— 請**更新驅動程式**（這是驅動版本問題，不是顯示卡問題）。用 `nvidia-smi` 查看。
