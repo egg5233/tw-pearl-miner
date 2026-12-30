@@ -6,8 +6,8 @@ A custom-miner package for the [MMPOS](https://app.mmpos.eu) mining OS (the peer
 
 | NVIDIA driver | Package |
 |---|---|
-| ≥ 580.65 (recent) | [tw-pearl-miner-4.1.1.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.1/tw-pearl-miner-4.1.1.tar.gz) |
-| 570.26–580 (older) | [tw-pearl-miner-4.1.1.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.1/tw-pearl-miner-4.1.1.c12.tar.gz) |
+| ≥ 580.65 (recent) | [tw-pearl-miner-4.1.2.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.tar.gz) |
+| 570.26–580 (older) | [tw-pearl-miner-4.1.2.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.c12.tar.gz) |
 
 If the miner exits immediately with `cudaGetDeviceCount returned 0` / `pk_init failed`, your driver is too old for this build — use the **older-driver** package above (or update the driver).
 

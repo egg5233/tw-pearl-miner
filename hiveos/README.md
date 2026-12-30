@@ -27,7 +27,7 @@ the pool.
             "miner_alt": "tw-pearl-miner",
             "miner_config": {
                 "algo": "pearlhash",
-                "install_url": "https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.1/tw-pearl-miner-4.1.1.tar.gz",
+                "install_url": "https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.tar.gz",
                 "miner": "tw-pearl-miner",
                 "pass": "x",
                 "template": "%WAL%.%WORKER_NAME%",
@@ -45,7 +45,7 @@ the pool.
   payout address and `%WORKER_NAME%` to the rig name.
 - **`url`** is the pool — the example uses herominers HK (`hk.pearl.herominers.com:1200`). Change it to
   your own pool; for TLS or another transport add a scheme as described in *Pool URL* below.
-- **`install_url`** pins **v4.1.1** — bump it to the latest release tag when a newer version ships.
+- **`install_url`** pins **v4.1.2** — bump it to the latest release tag when a newer version ships.
 
 Prefer to set it up by hand? Follow the steps below.
 
@@ -56,9 +56,9 @@ Prefer to set it up by hand? Follow the steps below.
    - **Miner name:** `tw-pearl-miner`
    - **Installation URL:**
      ```
-     https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.1/tw-pearl-miner-4.1.1.tar.gz
+     https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.tar.gz
      ```
-     (or `https://github.com/egg5233/tw-pearl-miner/releases/latest/download/tw-pearl-miner-4.1.1.tar.gz`)
+     (or `https://github.com/egg5233/tw-pearl-miner/releases/latest/download/tw-pearl-miner-4.1.2.tar.gz`)
    - **Hash algorithm:** `pearl` (free text — informational only)
 3. Fill the flight-sheet fields:
    | Field | Value |
@@ -110,13 +110,44 @@ Whatever you put in **Extra config arguments** is appended to the miner command 
   the log. Use the Pool URL scheme for transport (e.g. `stratum+tcp://` instead of `POOL_TLS=0`), and
   pass real `--flags` for everything else.
 
+## Troubleshooting: "[net] a required TLS connection cannot be made"
+
+The miner is not broken and your pool did not reject you. The miner needs to make outbound **TLS** (encrypted) connections, and
+something on this machine or network stops them. Your pool can look fine at the same time, for example over plaintext.
+Mining pauses until the connection works, then resumes **by itself**, usually within about a minute and a half. The pause is remembered, so
+**restarting or reinstalling does not help**: fix the connection.
+
+The `Reason:` at the end of the line says where to look:
+
+| Reason | Check |
+|--------|-------|
+| system clock is probably wrong | `date -u` must show the real UTC time. If not: `timedatectl set-ntp true`, wait a minute, check again, then `hwclock -w` |
+| a server name could not be looked up | `cat /etc/resolv.conf`; try `1.1.1.1` or `8.8.8.8` instead of a filtering DNS (AdGuard, Pi-hole, parental control) |
+| TLS is cut on the way / no answer / refused | the router's firewall, "security" or traffic filter, a VPN, or the provider: allow **all outbound TCP** for the rig, not only the pool's port |
+| a working connection was cut | if it repeats: the router, a VPN or the line drops long connections |
+| the certificate is not a trusted one | a proxy, router or antivirus that inspects encrypted traffic: switch that off for the rig |
+| the connection through your proxy failed | the proxy given with `--proxy` must allow all destinations |
+
+**Fastest test:** connect the rig to a phone hotspot for two or three minutes. If mining resumes, the usual network is the cause.
+
+If your pool offers TLS, this tests TLS from the rig (use your own pool's host and port):
+```
+echo | timeout 10 openssl s_client -connect <pool-host>:<port> -servername <pool-host> 2>&1 | grep -E "Verify return code|errno|error"
+```
+`Verify return code: 0 (ok)` means TLS works to that server. No output or an error means TLS is blocked or the port has no TLS.
+
+Still stuck? Send us the output of:
+```
+date -u; grep -E "^\[pool\]|\[net\]" /var/log/miner/tw-pearl-miner/tw-pearl-miner.log
+```
+
 ## Package contents
 ```
 tw-pearl-miner/
   pearl-gpu-miner       miner binary (fat: sm_80/86/89/90/120a + PTX)
   libcudart.so.13       CUDA runtime
   LICENSE-pearl-open-miner  licence text (MIT) of the open engine for RTX 50 cards
-  h-manifest.conf       miner metadata (CUSTOM_VERSION=4.1.1)
+  h-manifest.conf       miner metadata (CUSTOM_VERSION=4.1.2)
   h-config.sh           flight sheet -> miner argv
   h-run.sh              launches the miner
   h-stats.sh            reports hashrate/shares to HiveOS
@@ -132,6 +163,6 @@ tw-pearl-miner/
 - **Stuck on a 570–580 driver (no CUDA 13)?** Use the **CUDA-12.8** package instead — it runs on driver
   ≥ 570.26 (bundles `libcudart.so.12`) and does not have the new kernels of the RTX 50 series (3.6.0) and the RTX 40 series (3.7.0); the open engine (4.1.1) does not run on these drivers:
   ```
-  https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.1/tw-pearl-miner-4.1.1.c12.tar.gz
+  https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.c12.tar.gz
   ```
 - **Hashrate units:** the miner reports TH/s; HiveOS scales it (`total khs` = `TH/s × 1e9`).
