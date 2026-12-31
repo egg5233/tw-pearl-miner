@@ -19,7 +19,7 @@
 
 ## 4.1.1：RTX 50 系列的开源引擎
 
-RTX 50 系列 GeForce 显卡（RTX 5090、5080、5070 Ti、5070、5060 Ti、5060）以开源引擎 pearl-open-miner（MIT 许可；许可条款为下载文件中的 LICENSE-pearl-open-miner）挖 int8，启动信息会显示「engine : open engine ...」。此引擎需要 NVIDIA 驱动 580 或更新版本：驱动较旧时，矿工程序会显示「the open engine does not run on this card (the driver reported an error)」并以本身的内核挖矿，这是正常情况；将驱动更新至 580 或更新版本即可使用此引擎。因其他原因无法使用引擎的显卡（其他型号、可用显存不足、启动检查失败）也会以矿工程序本身的内核挖矿，其余显卡不受影响。如果引擎在挖矿中出错，或矿池连续拒绝它的提交（连续 3 次被判为无效，或连续 10 次被拒且不是过期或重复，中间没有被接受的提交），矿工程序会自行重新启动一次，并在您再次启动前让所有显卡使用本身的内核。`--open-engine off` 一律使用矿工程序本身的内核；指定 `--kernel-tier`、`--k`、`--shape` 或 `--mode b` 时亦同。FP8 工作与 gateway（solo）模式一律使用矿工程序本身的内核。
+RTX 50 系列 GeForce 显卡（RTX 5090、5080、5070 Ti、5070、5060 Ti、5060）以开源引擎 pearl-open-miner（MIT 许可；许可条款为下载文件中的 LICENSE-pearl-open-miner）挖 int8，启动信息会显示「engine : open engine ...」。此引擎需要 NVIDIA 驱动 580 或更新版本：驱动较旧时，矿工程序会显示「the open engine does not run on this card (the driver reported an error)」并以本身的内核挖矿，这是正常情况；将驱动更新至 580 或更新版本即可使用此引擎。因其他原因无法使用引擎的显卡（其他型号、可用显存不足、启动检查失败）也会以矿工程序本身的内核挖矿，其余显卡不受影响。如果引擎在挖矿中出错，或矿池连续拒绝它的提交（连续 3 次被判为无效，或连续 10 次被拒且不是过期或重复，中间没有被接受的提交），矿工程序会自行重新启动一次，并在您再次启动前让所有显卡使用本身的内核。`--open-engine off` 一律使用矿工程序本身的内核；指定 `--kernel-tier`（`ada` 除外，它只影响 RTX 40 与 RTX 30 显卡）、`--k`、`--shape` 或 `--mode b` 时亦同。FP8 工作与 gateway（solo）模式一律使用矿工程序本身的内核。
 
 ## 预期算力 (挖矿程序显示值*) , rank 128
 
@@ -52,9 +52,9 @@ RTX 50 系列 GeForce 显卡（RTX 5090、5080、5070 Ti、5070、5060 Ti、5060
 
 | 系统 | NVIDIA 驱动 | 下载 |
 |---|---|---|
-| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-windows.zip) |
-| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-4.1.2.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.tar.gz) |
-| **Linux / HiveOS / MMPOS**（旧驱动） | 570.26 – 579 | [tw-pearl-miner-4.1.2.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.c12.tar.gz) |
+| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.3/tw-pearl-miner-windows.zip) |
+| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-4.1.3.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.3/tw-pearl-miner-4.1.3.tar.gz) |
+| **Linux / HiveOS / MMPOS**（旧驱动） | 570.26 – 579 | [tw-pearl-miner-4.1.3.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.3/tw-pearl-miner-4.1.3.c12.tar.gz) |
 
 ## 快速开始
 
@@ -80,8 +80,8 @@ pearl-gpu-miner.exe --pool us.pearl.herominers.com:1200 --wallet YOUR_WALLET.wor
 curl -fsSL https://github.com/egg5233/tw-pearl-miner/raw/main/install.sh | bash
 
 # ……或手动：
-wget https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.tar.gz          # 驱动低于 580 请改用 tw-pearl-miner-4.1.2.c12.tar.gz
-tar -xzf tw-pearl-miner-4.1.2.tar.gz && cd tw-pearl-miner
+wget https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.3/tw-pearl-miner-4.1.3.tar.gz          # 驱动低于 580 请改用 tw-pearl-miner-4.1.3.c12.tar.gz
+tar -xzf tw-pearl-miner-4.1.3.tar.gz && cd tw-pearl-miner
 nano start.sh          # 设置 WALLET=你的 prl1... 地址、POOL=你的矿池地址
 bash start.sh          # 可选：bash start.sh <worker名称>
 ```
@@ -118,7 +118,7 @@ pearl-gpu-miner --pool <矿池地址> --wallet <prl1...地址> [--worker <名称
 **系统要求**
 - **NVIDIA 显卡，Ampere 或更新**（RTX 30 / 40 / 50、A100、H100）。RTX 20 系（Turing，含 Tensor Core）自 v2.0.3 起支持；GTX 16xx（无 Tensor Core）及更早显卡不支持。
 - **显存 ≥ 8 GB**。8 GB / 10 GB 显卡（如 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G）自 v2.0.1 起**自动启用低显存模式**，速度不打折；≥ 12 GB 显卡行为完全不变。显存确实不足时会显示清晰的中英文提示并跳过该卡。
-- **NVIDIA 驱动 ≥ 580（Linux，`tw-pearl-miner-4.1.2.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驱动 570.26–579 请用 `tw-pearl-miner-4.1.2.c12.tar.gz`**。无需安装其他东西 —— CUDA 运行时已打包在内。
+- **NVIDIA 驱动 ≥ 580（Linux，`tw-pearl-miner-4.1.3.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驱动 570.26–579 请用 `tw-pearl-miner-4.1.3.c12.tar.gz`**。无需安装其他东西 —— CUDA 运行时已打包在内。
 - 矿池连接方式（TLS / 明文）取决于你的 `--pool` 协议前缀（见上面命令行说明）。
 
 > **驱动太旧？** 如果矿工一启动就退出并报 `cudaGetDeviceCount returned 0` 或 `pk_init failed`，说明驱动低于最低要求 —— 请**更新驱动**（这是驱动版本问题，不是显卡问题）。用 `nvidia-smi` 查看。

@@ -18,7 +18,7 @@
 
 ## 4.1.1：RTX 50 系列的開源引擎
 
-RTX 50 系列 GeForce 顯卡（RTX 5090、5080、5070 Ti、5070、5060 Ti、5060）以開源引擎 pearl-open-miner（MIT 授權；授權條款為下載檔中的 LICENSE-pearl-open-miner）挖 int8，啟動訊息會顯示「engine : open engine ...」。此引擎需要 NVIDIA 驅動 580 或更新版本：驅動較舊時，礦工程式會顯示「the open engine does not run on this card (the driver reported an error)」並以本身的核心挖礦，這是正常情況；將驅動更新至 580 或更新版本即可使用此引擎。因其他原因無法使用引擎的顯卡（其他型號、可用顯示記憶體不足、啟動檢查失敗）也會以礦工程式本身的核心挖礦，其餘顯卡不受影響。若引擎在挖礦中出錯，或礦池連續拒絕它的提交（連續 3 次被判為無效，或連續 10 次被拒且不是過期或重複，中間沒有被接受的提交），礦工程式會自行重新啟動一次，並在您再次啟動前讓所有顯卡使用本身的核心。`--open-engine off` 一律使用礦工程式本身的核心；指定 `--kernel-tier`、`--k`、`--shape` 或 `--mode b` 時亦同。FP8 工作與 gateway（solo）模式一律使用礦工程式本身的核心。
+RTX 50 系列 GeForce 顯卡（RTX 5090、5080、5070 Ti、5070、5060 Ti、5060）以開源引擎 pearl-open-miner（MIT 授權；授權條款為下載檔中的 LICENSE-pearl-open-miner）挖 int8，啟動訊息會顯示「engine : open engine ...」。此引擎需要 NVIDIA 驅動 580 或更新版本：驅動較舊時，礦工程式會顯示「the open engine does not run on this card (the driver reported an error)」並以本身的核心挖礦，這是正常情況；將驅動更新至 580 或更新版本即可使用此引擎。因其他原因無法使用引擎的顯卡（其他型號、可用顯示記憶體不足、啟動檢查失敗）也會以礦工程式本身的核心挖礦，其餘顯卡不受影響。若引擎在挖礦中出錯，或礦池連續拒絕它的提交（連續 3 次被判為無效，或連續 10 次被拒且不是過期或重複，中間沒有被接受的提交），礦工程式會自行重新啟動一次，並在您再次啟動前讓所有顯卡使用本身的核心。`--open-engine off` 一律使用礦工程式本身的核心；指定 `--kernel-tier`（`ada` 除外，它只影響 RTX 40 與 RTX 30 顯卡）、`--k`、`--shape` 或 `--mode b` 時亦同。FP8 工作與 gateway（solo）模式一律使用礦工程式本身的核心。
 
 ## 預期算力 (挖礦程式顯示值) rank 128
 
@@ -53,9 +53,9 @@ RTX 50 系列 GeForce 顯卡（RTX 5090、5080、5070 Ti、5070、5060 Ti、5060
 
 | 系統 | NVIDIA 驅動 | 下載 |
 |---|---|---|
-| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-windows.zip) |
-| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-4.1.2.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.tar.gz) |
-| **Linux / HiveOS / MMPOS**（舊驅動） | 570.26 – 579 | [tw-pearl-miner-4.1.2.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.c12.tar.gz) |
+| **Windows** | ≥ 580.88 | [tw-pearl-miner-windows.zip](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.3/tw-pearl-miner-windows.zip) |
+| **Linux / HiveOS / MMPOS** | ≥ 580 | [tw-pearl-miner-4.1.3.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.3/tw-pearl-miner-4.1.3.tar.gz) |
+| **Linux / HiveOS / MMPOS**（舊驅動） | 570.26 – 579 | [tw-pearl-miner-4.1.3.c12.tar.gz](https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.3/tw-pearl-miner-4.1.3.c12.tar.gz) |
 
 ## 快速開始
 
@@ -83,8 +83,8 @@ pearl-gpu-miner.exe --pool us.pearl.herominers.com:1200 --wallet YOUR_WALLET.wor
 curl -fsSL https://github.com/egg5233/tw-pearl-miner/raw/main/install.sh | bash
 
 # ……或手動：
-wget https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.2/tw-pearl-miner-4.1.2.tar.gz          # 驅動低於 580 請改用 tw-pearl-miner-4.1.2.c12.tar.gz
-tar -xzf tw-pearl-miner-4.1.2.tar.gz && cd tw-pearl-miner
+wget https://github.com/egg5233/tw-pearl-miner/releases/download/v4.1.3/tw-pearl-miner-4.1.3.tar.gz          # 驅動低於 580 請改用 tw-pearl-miner-4.1.3.c12.tar.gz
+tar -xzf tw-pearl-miner-4.1.3.tar.gz && cd tw-pearl-miner
 nano start.sh          # 設定 WALLET=你的 prl1... 位址、POOL=你的礦池位址
 bash start.sh          # 選用：bash start.sh <worker名稱>
 ```
@@ -121,7 +121,7 @@ pearl-gpu-miner --pool <礦池位址> --wallet <prl1...位址> [--worker <名稱
 **系統需求**
 - **NVIDIA 顯示卡，Ampere 或更新**（RTX 30 / 40 / 50、A100、H100）。RTX 20 系（Turing，含 Tensor Core）自 v2.0.3 起支援；GTX 16xx（無 Tensor Core）及更早顯示卡不支援。
 - **顯示記憶體 ≥ 8 GB**。8 GB / 10 GB 顯示卡（如 3060 Ti / 3070 / 3080 10G / 4060 Ti 8G / 5060 Ti 8G）自 v2.0.1 起**自動啟用低顯示記憶體模式**，速度不打折；≥ 12 GB 顯示卡行為完全不變。顯示記憶體確實不足時會顯示清晰的中英文提示並跳過該卡。
-- **NVIDIA 驅動程式 ≥ 580（Linux，`tw-pearl-miner-4.1.2.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驅動 570.26–579 請用 `tw-pearl-miner-4.1.2.c12.tar.gz`**。不需要安裝其他東西 —— CUDA 執行階段已打包在內。
+- **NVIDIA 驅動程式 ≥ 580（Linux，`tw-pearl-miner-4.1.3.tar.gz`）/ ≥ 580.88（Windows，`tw-pearl-miner-windows.zip`）；Linux 驅動 570.26–579 請用 `tw-pearl-miner-4.1.3.c12.tar.gz`**。不需要安裝其他東西 —— CUDA 執行階段已打包在內。
 - 礦池連線方式（TLS / 明文）取決於你的 `--pool` 協定前綴（見上面指令列說明）。
 
 > **驅動程式太舊？** 如果挖礦程式一啟動就退出並回報 `cudaGetDeviceCount returned 0` 或 `pk_init failed`，表示驅動低於最低需求 —— 請**更新驅動程式**（這是驅動版本問題，不是顯示卡問題）。用 `nvidia-smi` 查看。
